@@ -16,10 +16,13 @@ window.claude={use:async(cap)=>async(msg,opt)=>{window.__calls.push(msg);await n
  if(/Plan the work\\. Deliverables/.test(msg)) return {text:'copy | copy | 2\\nlogo | art | 4\\nwebsite | dev | 5'};
  if(/Department meeting\\. Your colleague/.test(msg)) return {text:'Good. One change: bigger name.'};
  if(/Review it as /.test(msg)){ window.__n++; if(window.__revMode==='ok') return {text:'OK'}; if(window.__revMode==='always-change') return {text:'CHANGE: sponsor first'}; return {text: window.__n%2===0?'OK':'CHANGE: make it simpler'} }
+ if(/Design studio discussion/.test(msg)) return {text:'The sun by Rita is strongest; I would make the name bigger.'};
+ if(/Creative department proposed/.test(msg)) return {text:'The sun design reaches families best: warm and simple.'};
+ if(/Design studio decision/.test(msg)) return {text:'PICK: 2 because the sun is clearer for families'};
  if(/Produce now the version/.test(msg)) return {text:'REVIEWER VERSION.\\n'+SVGX};
  const dis=window.__empMode==='dis'&&/reviewed it and asked/.test(msg);
  let body;
- if(/You are Nour, Art Director/.test(head)) body='Shapes: oven; wheat; sun. Chosen: the sun.\\nCOLORS: #1b4332, #52b788, #f1faee\\n'+SVGX;
+ if(/You are (Nour|Dana|Rita), (Art Director|Designer)/.test(head)) body='Shapes: oven; wheat; sun. Chosen: the sun.\\nCOLORS: #1b4332, #52b788, #f1faee\\n'+SVGX;
  else if(/You are Sami, Copywriter/.test(head)) body='SLOGAN: Hot from the oven.\\nHeadline: Abou Georges\\n- Fresh every morning\\n- Near the school\\n- Family prices\\nCaption: Come taste! #AbouGeorges #Man2oushe #Evergreen';
  else if(/You are Omar, Lead Developer/.test(head)) body='Pages: Home, Menu. Hosting: $40/year.\\n```html\\n'+HTMLX+'\\n```';
  else body='Generic work.';
@@ -76,8 +79,15 @@ with sync_playwright() as pw:
     pg.click('#q_client_ok');pg.wait_for_timeout(2500)
     w=pg.locator('[data-pv="work"]').inner_text()
     check('kickoff' in w.lower(),'kickoff shown')
-    check(pg.locator('.task').count()==3,'3 tasks')
+    check(pg.locator('#tasks > .task').count()==3,'3 tasks')
     check(w.count('AGREEMENT')==3,'3 team agreements')
+    check('2 proposals' in w.lower() and 'chosen by nour: rita' in w.lower(),'design studio: 2 proposals, Nour chose Rita')
+    check("NOUR CHOSE RITA'S DESIGN" in w,'studio decision banner')
+    check('Marketing view' in w,'marketing view in studio')
+    check('Logo & colours · Rita' in w,'winner Rita became the logo owner')
+    check(pg.locator('[data-usedesign]').count()==1,'owner override button on the other design')
+    pg.click('[data-usedesign]');pg.wait_for_timeout(300);w=pg.locator('[data-pv="work"]').inner_text()
+    check("Owner chose Dana's design" in w,'owner override works')
     check('department discussion' in w.lower() and 'opinion' in w,'opinions shown')
     check('Rita' in w,'Rita (new designer) gave an opinion')
     check("Uses colleagues' work" in w,'hand-offs shown')
@@ -92,7 +102,8 @@ with sync_playwright() as pw:
     d=pg.locator('[data-pv="deliv"]').inner_text()
     check('Hot from the oven.' in d and 'Abou Georges brand' in d,'deliverables sheet')
     pg.click('[data-pt="decisions"]');pg.wait_for_timeout(200)
-    check('Agreement.' in pg.locator('[data-pv="decisions"]').inner_text(),'decisions record')
+    dd=pg.locator('[data-pv="decisions"]').inner_text()
+    check('Agreement.' in dd and 'Design studio.' in dd,'decisions record incl. studio')
     pg.goto(URL+'#home');pg.wait_for_timeout(200)
     check('$747' in pg.locator('#hstats').inner_text().replace(',',''),'home revenue 747')
     check(len(pg.locator('#feed .f').all())>10,'feed populated')
