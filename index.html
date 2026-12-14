@@ -40,7 +40,7 @@ textarea{min-height:80px;resize:vertical}
 .task{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--panel);margin-bottom:12px}
 .task .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
 .pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--ai);white-space:nowrap}
-.p-todo{background:var(--line)}.p-doing,.p-ceo{background:#fff3c4;color:#6b4e00}.p-review{background:var(--ai);color:var(--navy)}.p-done{background:light-dark(#d9f4e9,#123b2e);color:var(--ok)}.p-escalate{background:light-dark(#fde5df,#3b1a14);color:var(--bad)}
+.p-todo{background:var(--line)}.p-doing,.p-ceo,.p-meet{background:#fff3c4;color:#6b4e00}.p-review{background:var(--ai);color:var(--navy)}.p-done{background:light-dark(#d9f4e9,#123b2e);color:var(--ok)}.p-escalate{background:light-dark(#fde5df,#3b1a14);color:var(--bad)}
 .chat{margin-top:10px;display:flex;flex-direction:column;gap:6px}.chat .m{border-left:3px solid var(--line);padding:4px 10px;font-size:14px}.chat .m b{display:block;font-size:12px;color:var(--soft)}.chat .m.ceo{border-color:var(--gold)}.chat .m.dis{border-color:var(--bad)}
 .out{white-space:pre-wrap;background:var(--ai);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px;max-height:360px;overflow:auto}
 .svgbox{margin-top:10px;background:#fff;border-radius:12px;padding:8px;contain:paint;overflow:auto}.svgbox svg{max-width:100%;height:auto}
@@ -200,7 +200,7 @@ let sample=null,KEY2='eca-key',api={key:'',model:'claude-haiku-5-5'};try{api={..
 const notice=document.createElement('p');notice.className='notice';$('v-tasks').prepend(notice);
 function renderKey(){$('akey').value=api.key;$('amodel').value=api.model;const inClaude=!!sample;
   $('keynote').textContent=inClaude?'This page is open inside claude.ai, so the agents ask Claude directly. No key needed.':'Outside claude.ai the agents need a Claude API key (console.anthropic.com). Each AI call costs a little real money; the key is saved only in this browser.';
-  notice.style.display=(inClaude||api.key)?'none':'';notice.textContent='The agents cannot think yet: open this app from claude.ai, or save a Claude API key in the Agency tab.'}
+  notice.style.display=(inClaude||api.key)?'none':'';notice.textContent='The agents cannot think yet: open this app from claude.ai, or save a Claude API key in the New company tab.'}
 $('savekey').onclick=()=>{api.key=$('akey').value.trim();api.model=$('amodel').value;try{localStorage.setItem(KEY2,JSON.stringify(api))}catch(e){}$('kmsg').textContent=api.key?'Key saved in this browser.':'No key.';renderKey()};
 $('clearkey').onclick=()=>{api.key='';try{localStorage.removeItem(KEY2)}catch(e){}$('akey').value='';$('kmsg').textContent='Key removed.';renderKey()};
 (window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s;renderKey()}).catch(()=>renderKey());
@@ -211,7 +211,7 @@ const nm=r=>S.team[r]?.name||ROLES[r]?.title||r;
 const briefText=()=>{const c=S.client;return `New company: ${c.name||'(no name yet)'}. What it does: ${c.what||'(not given)'}. Customers: ${c.aud||'(not given)'}. Money to start: ${c.bud?'$'+c.bud:'(not given)'}.\nMore: ${c.brief||'(none)'}${c.prio?'\nBoard priorities: '+c.prio:''}\nThe company needs: ${Object.keys(DELIV).filter(k=>c.want?.[k]).map(k=>DELIV[k].title).join(', ')||'(nothing chosen)'}.`};
 function addLog(kind,text,task){S.log.push({t:Date.now(),kind,text,task});save()}
 async function askAI(role,task,feedback){
-  if(!sample&&!api.key)throw new Error('The agents cannot think yet: open this app from claude.ai, or save a Claude API key in the Agency tab.');
+  if(!sample&&!api.key)throw new Error('The agents cannot think yet: open this app from claude.ai, or save a Claude API key in the New company tab.');
   if(S.coins<=0)throw new Error('No coins left for this campaign. The board must add budget (Reset this campaign).');
   const e=S.team[role];const sys=`Agency: ${S.agency}. ${briefText()}${S.kick?'\nDirector\'s kickoff: '+S.kick.slice(0,800):''}\nYou are ${e?e.name:ROLES[role].title}, ${ROLES[role].title} of this agency. Job description: ${e?e.job:ROLES[role].job}\nRules: answer in under 350 words unless the job needs a full HTML or SVG. Be specific to this company. Do not invent facts; mark estimates as estimates.`;
   const msg=feedback&&feedback.raw?`${sys}\n\n${feedback.raw}`:feedback?`${sys}\n\nTask: ${task}\n\nThe board sent your previous work back with this note: "${feedback}". Redo the task taking the note into account.`:`${sys}\n\nTask: ${task}`;
