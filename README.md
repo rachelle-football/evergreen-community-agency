@@ -1,6 +1,6 @@
-# Evergreen Community Agency
+# Evergreen Community Agency · Our First AI Company
 
-An advertising agency for our school community, run by AI agents.
+An agency where every employee is an AI agent. The human manager assigns a project; the team works, hands work to each other, argues, and comes to the manager only when it disagrees.
 A science-competition project (Technology category) by Ali Hamadeh, Grade 7, Evergreen School.
 
 **Live app:** https://rachelle-football.github.io/evergreen-community-agency/

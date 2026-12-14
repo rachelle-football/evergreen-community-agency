@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Evergreen Community Agency</title>
-<meta name="claude:search" content="A school science-fair app: a new company (logo, website, business study, marketing plan) built in minutes by an agency run entirely by AI agents. A visitor (the client) gives a brief; the Creative Director plans; the Art Director, Copywriter, Video Writer, Web Developer and Media Planner each deliver; the Director reviews and discusses with them, and the student board decides only when they disagree. A Campaign page assembles logo, slogan, ad script, landing page, media plan and the real cost in AI calls and time. Gallery keeps past campaigns; an experiment compares agency vs one agent. Clean navy and gold office look.">
+<meta name="claude:search" content="Our First AI Company: a school science-fair app where an agency of AI employees takes a project (text, logo, poster, website, study, marketing plan), hands work to each other, argues, and comes to the human manager only on disagreements. A visitor (the client) gives a brief; the Creative Director plans; the Art Director, Copywriter, Video Writer, Web Developer and Media Planner each deliver; the Director reviews and discusses with them, and the student board decides only when they disagree. A Campaign page assembles logo, slogan, ad script, landing page, media plan and the real cost in AI calls and time. Gallery keeps past campaigns; an experiment compares agency vs one agent. Clean navy and gold office look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -70,54 +70,67 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div><h1>Evergreen Community Agency</h1><p>Our agency. Every employee is an AI agent with a job. The board gives the team a project; they work, give their opinions, argue, and come to the board only when they disagree.</p></div>
- <nav aria-label="Views"><a href="#agency">New project</a><a href="#team">Our team</a><a href="#tasks">Work</a><a href="#campaign">Deliverables</a><a href="#gallery">Past projects</a><a href="#board">Board log</a><a href="#experiment">Experiment</a></nav>
+ <div><h1>Evergreen Community Agency</h1><p><b>Our First AI Company.</b> Every employee is an AI agent with a job. The manager assigns a project; the team works, hands work to each other, argues, and comes to the manager only when it disagrees.</p></div>
+ <nav aria-label="Views"><a href="#agency">New Project</a><a href="#team">Our Team</a><a href="#tasks">Project Workspace</a><a href="#campaign">Project Deliverables</a><a href="#gallery">Our Portfolio</a><a href="#board">Manager Decisions</a><a href="#experiment">Experiment</a><a href="#manager">Manager Settings</a></nav>
 </div></header>
 <main>
 <section class="view" id="v-agency">
- <div class="card"><h2>1 · Our agency</h2>
+ <div class="card" style="background:var(--navy);color:var(--light);border-color:var(--navy)">
+  <p class="eyebrow" style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0">Our First AI Company</p>
+  <h2 style="color:#fff;margin:4px 0 6px">Evergreen Community Agency</h2>
+  <p style="margin:0;color:#C9D1EA">What project would you like to assign to your team today?</p>
+ </div>
+ <div class="card"><h2>New project</h2>
+  <div class="grid" style="margin-top:12px">
+   <div><label class="l" for="cname">Project name</label><input type="text" id="cname" maxlength="60" placeholder="e.g. Football Tournament Campaign"></div>
+   <div><label class="l" for="cwhat">What should the team create?</label><input type="text" id="cwhat" maxlength="200" placeholder="e.g. a campaign for the school football tournament on 21 March"></div>
+  </div>
+  <div class="grid" style="margin-top:12px">
+   <div><label class="l" for="caud">Audience</label><input type="text" id="caud" maxlength="80" placeholder="e.g. students and parents of Evergreen"></div>
+   <div><label class="l" for="clang">Language</label><select id="clang"><option value="English">English</option><option value="Arabic">Arabic</option><option value="French">French</option><option value="English and Arabic">English and Arabic</option></select></div>
+  </div>
+  <label class="l" style="margin-top:12px">Deliverables</label>
+  <div class="row" id="wants" style="gap:14px 18px">
+   <label class="chk"><input type="checkbox" data-w="copy" checked> Text &amp; captions</label>
+   <label class="chk"><input type="checkbox" data-w="logo" checked> Logo &amp; colours</label>
+   <label class="chk"><input type="checkbox" data-w="poster" checked> Poster</label>
+   <label class="chk"><input type="checkbox" data-w="video"> Video script (20 s)</label>
+   <label class="chk"><input type="checkbox" data-w="website" checked> Website</label>
+   <label class="chk"><input type="checkbox" data-w="study"> Business study</label>
+   <label class="chk"><input type="checkbox" data-w="marketing" checked> Marketing plan</label>
+  </div>
+  <details style="margin-top:12px"><summary class="note" style="cursor:pointer">Optional: more details for the team</summary>
+  <label class="l" for="cbrief" style="margin-top:12px">Facts that must appear (date, place, price, sponsors)</label>
+  <textarea id="cbrief" maxlength="600" placeholder="optional"></textarea>
+  <label class="l" for="cprio" style="margin-top:12px">Manager priorities (what matters most if the team must choose)</label>
+  <input type="text" id="cprio" maxlength="200" placeholder="optional, e.g. the students' photo matters more than the sponsor logo">
+  <label class="l" for="cbud" style="margin-top:12px">Budget ($, if known)</label><input type="number" id="cbud" min="0" step="50" placeholder="optional">
+  </details>
+  <div class="row" style="margin-top:12px"><button class="btn gold" id="savebrief">Assign Project to My Team</button><button class="btn ghost" id="newclient">New project (archive the current one)</button><span class="note" id="bmsg"></span></div>
+ </div>
+</section>
+
+<section class="view" id="v-manager">
+ <div class="card"><h2>Manager settings</h2>
   <div class="grid" style="margin-top:12px">
    <div><label class="l" for="aname">Agency name</label><input type="text" id="aname" maxlength="40" value="Evergreen Community Agency"></div>
-   <div><label class="l" for="chair">Board of directors (the human)</label><input type="text" id="chair" maxlength="40" placeholder="e.g. Ali"></div>
+   <div><label class="l" for="chair">Manager (the human)</label><input type="text" id="chair" maxlength="40" placeholder="e.g. Ali"></div>
    <div><label class="l" for="rate">Agency fee per AI call ($, pretend)</label><input type="number" id="rate" min="0" step="1" value="10"></div>
   </div>
   <div class="stats" style="margin-top:14px" id="astats"></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="saveagency">Save</button><span class="note" id="amsg2"></span></div>
  </div>
- <div class="card" id="keycard" style="display:none"><h3>Setup (for the teacher or the board only)</h3><p class="note" id="keynote"></p>
+ <div class="card" id="keycard"><h3>How the team thinks</h3><p class="note" id="keynote"></p>
   <div class="grid" style="margin-top:10px">
    <div><label class="l" for="akey">Claude API key (stays in this browser only)</label><input type="password" id="akey" autocomplete="off" placeholder="sk-ant-..."></div>
    <div><label class="l" for="amodel">Model</label><select id="amodel"><option value="claude-haiku-5-5">Claude Haiku 5.5 (fast, cheapest)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (better)</option></select></div>
   </div>
   <div class="row" style="margin-top:12px"><button class="btn" id="savekey">Save key</button><button class="btn ghost" id="clearkey">Remove key</button><label class="chk" style="font-weight:400"><input type="checkbox" id="showkey"> Show key</label><span class="note" id="kmsg"></span></div>
  </div>
- <div class="card"><h2>2 · New project: a company to build</h2><p class="note">The board gives the team a client: a company name and what it does. The team works out everything else: customers, costs, prices, look.</p>
-  <div class="grid" style="margin-top:12px">
-   <div><label class="l" for="cname">Company name</label><input type="text" id="cname" maxlength="60" placeholder="e.g. Cedar Kids"></div>
-   <div><label class="l" for="cwhat">What it does (its domain)</label><input type="text" id="cwhat" maxlength="120" placeholder="e.g. T-shirts and stickers about the Lebanese cedar"></div>
-  </div>
-  <label class="l" style="margin-top:12px">What the company needs</label>
-  <div class="row" id="wants" style="gap:18px">
-   <label class="chk"><input type="checkbox" data-w="logo" checked> Logo &amp; brand identity</label>
-   <label class="chk"><input type="checkbox" data-w="website" checked> Website</label>
-   <label class="chk"><input type="checkbox" data-w="study" checked> Business study</label>
-   <label class="chk"><input type="checkbox" data-w="marketing" checked> Marketing plan</label>
-  </div>
-  <details style="margin-top:12px"><summary class="note" style="cursor:pointer">Optional: more details for the team</summary>
-  <div class="grid" style="margin-top:12px">
-   <div><label class="l" for="caud">Customers (if you already know)</label><input type="text" id="caud" maxlength="80" placeholder="leave empty: the Strategist decides"></div>
-   <div><label class="l" for="cbud">Money to start ($, if you know)</label><input type="number" id="cbud" min="0" step="50" placeholder="leave empty: the Strategist estimates"></div>
-  </div>
-  <label class="l" for="cbrief" style="margin-top:12px">Anything that must appear (place, prices, feel)</label>
-  <textarea id="cbrief" maxlength="600" placeholder="optional"></textarea>
-  <label class="l" for="cprio" style="margin-top:12px">Board priorities (what matters most if the team must choose)</label>
-  <input type="text" id="cprio" maxlength="200" placeholder="optional, e.g. simple and cheap beats fancy">
-  </details>
-  <div class="row" style="margin-top:12px"><button class="btn gold" id="savebrief">Save</button><button class="btn ghost" id="newclient">New project (archive this one)</button><span class="note" id="bmsg"></span></div>
- </div>
 </section>
 
 <section class="view" id="v-team">
- <div class="card"><h2>3 · Our team</h2><p class="note">Our employees. Everyone below the board is an AI agent with a job description, like a real contract.</p>
+ <div class="card"><h2>Our team</h2><p class="note">Our employees. Hired once, they keep their name, role and contract from project to project. Everyone below the manager is an AI agent.</p>
   <div class="org" id="org"></div>
  </div>
  <div class="card"><h3>Hire or edit an agent</h3>
@@ -132,7 +145,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </section>
 
 <section class="view" id="v-tasks">
- <div class="card"><h2>4 · Work</h2><div id="kickoff"></div>
+ <div class="card"><h2>Project workspace</h2><p class="note" id="wsnote">The Creative Director splits the project and assigns the tasks. Each card shows who took the task, what they produced, and whose work they used.</p><div id="kickoff"></div>
   <div class="grid" style="margin-top:12px">
    <div><label class="l" for="tto">To</label><select id="tto"></select></div>
    <div><label class="l" for="coins">Coins left for this project</label><p class="mono" id="coins" style="margin:8px 0 0;font-size:22px"></p></div>
@@ -144,7 +157,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
    <div><label class="l" for="maxr">Max discussion rounds before it comes to the board</label><select id="maxr"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div>
    <div><label class="l" for="opin">Team meeting</label><select id="opin"><option value="all">Every agent gives an opinion on each deliverable</option><option value="off">Only the Director reviews</option></select></div>
   </div>
-  <div class="row" style="margin-top:12px"><button class="btn gold" id="askceo">Give the project to the team: kickoff, then they work</button><button class="btn" id="assign">Assign this one task</button><span class="note" id="amsg"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn gold" id="askceo">Start: the Director assigns the tasks and the team works</button><button class="btn" id="assign">Assign this one task</button><span class="note" id="amsg"></span></div>
  </div>
  <div class="tabs" role="group" aria-label="Filter"><button class="btn ghost" data-f="all" aria-pressed="true">All</button><button class="btn ghost" data-f="review">Needs the board</button><button class="btn ghost" data-f="done">Approved</button></div>
  <div id="tasks"></div>
@@ -156,11 +169,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </section>
 
 <section class="view" id="v-gallery">
- <div class="card"><h2>Past projects</h2><p class="note">Every company our team built. Tap one to see its deliverables.</p><div class="gal" id="gal" style="margin-top:12px"></div></div>
+ <div class="card"><h2>Our portfolio</h2><p class="note">Every project Evergreen delivered. Open one to see the original request and the result.</p><div class="gal" id="gal" style="margin-top:12px"></div></div>
 </section>
 
 <section class="view" id="v-board">
- <div class="card"><h2>Decision record</h2><p class="note">How every deliverable was decided: who said what, where the team agreed, where it disagreed, and what the board decided. This is the data of the project.</p>
+ <div class="card"><h2>Manager decisions</h2><p class="note">The team settles ordinary matters itself and records them. When a disagreement survives the discussion rounds, it comes here: the decision needed, the two options and the reason for each. After the manager decides, the task goes back to the employee and the result changes.</p>
   <div class="stats" style="margin:14px 0" id="bstats"></div>
   <div id="record"></div>
   <details style="margin-top:16px"><summary class="note" style="cursor:pointer">Full technical log (every event with its time)</summary><ol class="log" id="log" style="margin-top:10px"></ol></details>
@@ -169,12 +182,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </section>
 
 <section class="view" id="v-experiment">
- <div class="card"><h2>Experiment: does a team with a human board matter?</h2>
-  <p>Same company, three ways. Measure time, coins, and quality (score each result 1 to 5, ideally by a teacher who does not know which is which).</p>
+ <div class="card"><h2>Experiment: does a team with a human manager matter?</h2>
+  <p>Same project brief, three ways. Measure time, coins, and quality (score each result 1 to 5, ideally by a teacher who does not know which is which).</p>
   <div class="grid" style="margin-top:12px">
-   <div class="card" style="margin:0"><h3>A · One agent alone</h3><p>No roles, no board. One AI gets the whole brief in one call.</p><button class="btn ghost" id="runA">Run A</button></div>
-   <div class="card" style="margin:0"><h3>B · Agency, AI board</h3><p>The Director plans, agents work, the Director approves everything itself.</p><button class="btn ghost" id="runB">Run B</button></div>
-   <div class="card" style="margin:0"><h3>C · Agency, team + human board</h3><p>Same, but the team discusses in Work and you decide when they disagree. Record its totals here.</p><button class="btn ghost" id="recC">Record C from this company</button></div>
+   <div class="card" style="margin:0"><h3>A · One AI employee alone</h3><p>No roles, no manager. One AI gets the whole brief in one call.</p><button class="btn ghost" id="runA">Run A</button></div>
+   <div class="card" style="margin:0"><h3>B · Team with an AI manager</h3><p>The Director plans, employees work, the Director approves everything itself.</p><button class="btn ghost" id="runB">Run B</button></div>
+   <div class="card" style="margin:0"><h3>C · Team that comes to the human manager</h3><p>Same, but the team discusses in the workspace and the manager decides only on disagreements. Record its totals here.</p><button class="btn ghost" id="recC">Record C from this company</button></div>
   </div>
   <div class="scroll" style="margin-top:16px"><table><thead><tr><th>Run</th><th>AI calls</th><th>Seconds</th><th>Words</th><th>Redos</th><th>Quality (1–5)</th></tr></thead><tbody id="exp"></tbody></table></div>
   <div id="expout"></div>
@@ -185,30 +198,35 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script>
 {
-const $=id=>document.getElementById(id),KEY='eca-v2',COINS=80;
+const $=id=>document.getElementById(id),KEY='eca-v3',COINS=120;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ROLES={
- Director:{title:'Creative Director',job:'You are the Creative Director of the agency. You run the kickoff, you review every deliverable against the founder\'s brief and the board priorities, and you weigh your team\'s opinions. You never do the creative work yourself. You never invent facts about the company.'},
- Strategist:{title:'Business Strategist',job:'You are the Business Strategist. You write the business study of a new company: who the customers are, 3 likely competitors (say clearly which facts are estimates), a start-up cost table, suggested prices, monthly costs, a simple break-even (how many sales per month to cover costs), and 3 risks with one fix each. Numbers in $, realistic for Lebanon. End with exactly one line "COST: $<number>" = what a consultant would charge for this study.'},
- Art:{title:'Art Director',job:'You are the Art Director. You design the logo and the visual identity. First a short study: 3 shape ideas you considered (one line each), the one you chose and why, then the colour palette as one line "COLORS: #hex, #hex, #hex" with the meaning of each colour. Then ONE complete SVG logo (viewBox 0 0 600 400, no external images, no scripts, no raster), company name readable inside it. End with exactly one line "COST: $<number>" = what a designer would charge for this logo.'},
- Copy:{title:'Copywriter',job:'You are the Copywriter. You write the words of the brand for a school community: start with one line "SLOGAN: ...", then a headline and three short lines for the website, then a 20-second ad script in 5 shots. Warm, clear, English (Arabic words only if the brief asks). Never invent prices, names or facts you were not given. End with exactly one line "COST: $<number>" = what a copywriter would charge.'},
- Web:{title:'Web Developer',job:'You are the Web Developer. First a short study: the pages the company needs (one line each), and a one-line cost estimate for domain and hosting per year. Then build the home page: complete HTML with inline CSS only (no JavaScript, no external links, no external images, no forms), mobile friendly, one screen: company name, slogan, three lines, prices if given, one call to action. Answer with the study, then the full HTML in a code block. End with exactly one line "COST: $<number>" = what a developer would charge for this site.'},
- Marketing:{title:'Marketing Planner',job:'You are the Marketing Planner. You plan how the company reaches its customers: the 3 best channels for this audience (school WhatsApp groups, Instagram, posters, the school fair, word of mouth), a 4-week launch calendar with dates, the message for each channel, and the ad budget split. No fake statistics; say what is an estimate. End with one line "BUDGET: $<number> for ads" and one line "COST: $<number>" = what a marketer would charge for this plan.'}};
-const DELIV={logo:{title:'Logo & brand identity',tasks:[['Art','Design the logo and visual identity of the company, with the shape and colour study.'],['Copy','Write the slogan, the website lines and the 20-second ad script.']]},
- website:{title:'Website',tasks:[['Web','Plan the pages and build the home page of the company website.']]},
- study:{title:'Business study',tasks:[['Strategist','Write the business study: customers, competitors, start-up costs, prices, monthly costs, break-even, risks.']]},
- marketing:{title:'Marketing plan',tasks:[['Marketing','Write the marketing plan: channels, 4-week launch calendar, messages, ad budget.']]}};
+ Director:{title:'Creative Director',job:'You are the Creative Director of the agency. You run the kickoff, you review every deliverable against the project brief and the manager priorities, and you weigh your team\'s opinions. You never do the creative work yourself. You never invent facts about the client or the project.'},
+ Copy:{title:'Copywriter',job:'You are the Copywriter. You write the words of every project in the language the brief asks: start with one line "SLOGAN: ...", then a headline, three short key lines, and one social-media caption (with 3 hashtags). For a video script task: 5 shots, each with what we see, what we hear, the on-screen text. Only people from the brief appear. Never invent prices, names, dates or facts you were not given. End with exactly one line "COST: $<number>" = what a copywriter would charge.'},
+ Art:{title:'Art Director',job:'You are the Art Director. You design logos, colour palettes and posters. For a logo: a short study (3 shape ideas, the one you chose and why), one line "COLORS: #hex, #hex, #hex" with the meaning of each colour, then ONE complete SVG (viewBox 0 0 600 400). For a poster: use the approved slogan and key lines from the Copywriter and every fact from the brief (date, place, price), then ONE complete SVG poster (viewBox 0 0 600 850), large readable text, no external images, no scripts. End with exactly one line "COST: $<number>" = what a designer would charge.'},
+ Web:{title:'Web Developer',job:'You are the Web Developer. First a short study: the pages needed (one line each) and a one-line cost estimate for domain and hosting per year. Then build the home page: complete HTML with inline CSS only (no JavaScript, no external links, no external images, no forms), mobile friendly, one screen, using the approved slogan, key lines and colours from your colleagues. Answer with the study, then the full HTML in a code block. End with exactly one line "COST: $<number>" = what a developer would charge.'},
+ Strategist:{title:'Business Strategist',job:'You are the Business Strategist. You write the business study: who the customers are, 3 likely competitors (say clearly which facts are estimates), a start-up or event cost table, suggested prices, monthly costs, a simple break-even, and 3 risks with one fix each. Numbers in $, realistic for Lebanon. End with exactly one line "COST: $<number>" = what a consultant would charge.'},
+ Marketing:{title:'Marketing Planner',job:'You are the Marketing Planner. You plan how the project reaches its audience: the 3 best channels (school WhatsApp groups, Instagram, posters, the school fair, word of mouth), a 4-week calendar with dates, the message for each channel using the approved slogan, and the ad budget split. No fake statistics; say what is an estimate. End with one line "BUDGET: $<number> for ads" and one line "COST: $<number>" = what a marketer would charge.'}};
+const DELIV={
+ copy:{title:'Text & captions',role:'Copy',task:'Write the words of the project: slogan, headline, three key lines and a social-media caption.',uses:[]},
+ logo:{title:'Logo & colours',role:'Art',task:'Design the logo and the colour palette, with the shape and colour study.',uses:['copy']},
+ poster:{title:'Poster',role:'Art',task:'Design the poster, using the approved text and every fact from the brief.',uses:['copy','logo']},
+ video:{title:'Video script (20 s)',role:'Copy',task:'Write the 20-second video script, shot by shot, using the approved slogan.',uses:['copy','logo']},
+ website:{title:'Website (home page)',role:'Web',task:'Plan the pages and build the home page, using the approved text and colours.',uses:['copy','logo']},
+ study:{title:'Business study',role:'Strategist',task:'Write the business study: audience, competitors, costs, prices, break-even, risks.',uses:[]},
+ marketing:{title:'Marketing plan',role:'Marketing',task:'Write the marketing plan: channels, 4-week calendar, messages, ad budget.',uses:['copy','study']}};
 const ORDER=Object.keys(ROLES);
-const blank=()=>({agency:'Evergreen Community Agency',chair:'',rate:10,client:{name:'',what:'',aud:'',bud:'',brief:'',prio:'',want:{logo:true,website:true,study:true,marketing:true}},team:{},kick:'',tasks:[],log:[],coins:COINS,exp:[],mode:'disagree',maxr:2,opin:'all',gallery:[],t0:0});
+const blank=()=>({agency:'Evergreen Community Agency',chair:'',rate:10,client:{name:'',what:'',aud:'',lang:'English',bud:'',brief:'',prio:'',want:{copy:true,logo:true,poster:true,website:true,marketing:true}},team:{},kick:'',tasks:[],log:[],coins:COINS,exp:[],mode:'disagree',maxr:2,opin:'all',gallery:[],t0:0});
 let S=blank();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let sample=null,KEY2='eca-key',api={key:'',model:'claude-haiku-5-5'};try{api={...api,...JSON.parse(localStorage.getItem(KEY2)||'{}')}}catch(e){}
 const notice=document.createElement('p');notice.className='notice';$('v-tasks').prepend(notice);
-window.addEventListener('hashchange',()=>{if(location.hash==='#setup'){location.hash='#agency';setTimeout(()=>{$('keycard').style.display='';$('keycard').scrollIntoView()},50)}});
-function renderKey(){$('akey').value=api.key;$('amodel').value=api.model;const inClaude=!!sample;$('keycard').style.display=(location.hash==='#setup'||(!inClaude&&!api.key))?'':'none';
-  $('keynote').textContent=inClaude?'This page is open inside claude.ai, so the agents ask Claude directly. No key needed.':'Outside claude.ai the agents need a Claude API key (console.anthropic.com). Each AI call costs a little real money; the key is saved only in this browser.';
-  notice.style.display=(inClaude||api.key)?'none':'';notice.textContent='The team cannot think yet. Ask the board to run the setup once (open the app with #setup at the end of the link).'}
+
+function renderKey(){$('akey').value=api.key;$('amodel').value=api.model;const inClaude=!!sample;$('keycard').style.display='';
+  $('keynote').textContent=inClaude?'This page is open inside claude.ai, so the team asks Claude directly. No key needed.':'The team thinks with Claude. Outside claude.ai it needs a Claude API key (console.anthropic.com); each AI call costs a little real money; the key is saved only in this browser.';
+  notice.style.display=(inClaude||api.key)?'none':'';notice.textContent='The team cannot think yet. Ask the manager to add the API key in Manager Settings.'}
 $('showkey').onchange=()=>{$('akey').type=$('showkey').checked?'text':'password'};
+$('saveagency').onclick=()=>{S.agency=$('aname').value.trim()||'Evergreen Community Agency';S.chair=$('chair').value.trim();S.rate=Math.max(0,+$('rate').value||0);save();$('amsg2').textContent='Saved.';renderAll()};
 $('savekey').onclick=()=>{api.key=$('akey').value.trim();api.model=$('amodel').value;try{localStorage.setItem(KEY2,JSON.stringify(api))}catch(e){}$('kmsg').textContent=api.key?'Key saved in this browser.':'No key.';renderKey()};
 $('clearkey').onclick=()=>{api.key='';try{localStorage.removeItem(KEY2)}catch(e){}$('akey').value='';$('kmsg').textContent='Key removed.';renderKey()};
 (window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s;renderKey()}).catch(()=>renderKey());
@@ -219,28 +237,30 @@ const tidy=t=>{t=String(t||'');const blocks=[];t=t.replace(/```[\s\S]*?```/g,m=>
   t=t.replace(/\*\*(.*?)\*\*/g,'$1').replace(/__(.*?)__/g,'$1').replace(/^#{1,6}\s+/gm,'').replace(/^\s*[-*]\s+/gm,'- ').replace(/`([^`\n]+)`/g,'$1');
   return t.replace(/\u0000(\d+)\u0000/g,(m,i)=>blocks[+i])};
 const nm=r=>S.team[r]?.name||ROLES[r]?.title||r;
+const usesText=t=>{const deps=(t.deliv&&DELIV[t.deliv]?DELIV[t.deliv].uses:[]);const src=S.tasks.filter(x=>x.id!==t.id&&x.out&&x.status==='done'&&deps.includes(x.deliv));t.usesIds=src.map(x=>x.id);return src.map(x=>`[${nm(x.role)}, ${DELIV[x.deliv].title}]: ${x.out.replace(/<svg[\s\S]*?<\/svg>/gi,'[logo/poster SVG]').replace(/```[\s\S]*?```/g,'[HTML]').slice(0,1200)}`).join('\n\n')};
 const RC={Director:'#1B2A5A',Strategist:'#B45309',Art:'#C2410C',Copy:'#6D28D9',Web:'#0E7490',Marketing:'#BE185D'};const rc=r=>RC[r]||'#1B2A5A';
 const WHAT={Art:'Logo & brand identity',Copy:'Slogan, texts & ad script',Web:'Website',Strategist:'Business study: customers, costs, prices, break-even',Marketing:'Marketing plan & ad budget',Director:'Direction'};
-const briefText=()=>{const c=S.client;return `New company: ${c.name||'(no name yet)'}. What it does: ${c.what||'(not given)'}.${c.aud?' Customers: '+c.aud+'.':' Customers: not given; the agency decides who they are (a school community in Lebanon is the default) and says so.'}${c.bud?' Money to start: $'+c.bud+'.':' Money to start: not given; the Strategist estimates what is needed.'}${c.brief?'\nMust appear: '+c.brief:''}${c.prio?'\nBoard priorities: '+c.prio:'\nBoard priorities: none given; keep it simple, honest and affordable for a school community.'}\nThe company needs: ${Object.keys(DELIV).filter(k=>c.want?.[k]).map(k=>DELIV[k].title).join(', ')||'(nothing chosen)'}.`};
+const briefText=()=>{const c=S.client;return `Project: ${c.name||'(no name yet)'}. The team should create: ${c.what||'(not given)'}. Audience: ${c.aud||'a school community in Lebanon (assumed, say so)'}. Language of the deliverables: ${c.lang||'English'}.${c.bud?' Budget: $'+c.bud+'.':''}${c.brief?'\nFacts that must appear: '+c.brief:''}${c.prio?'\nManager priorities: '+c.prio:'\nManager priorities: none given; keep it simple, honest and affordable for a school community.'}\nDeliverables: ${Object.keys(DELIV).filter(k=>c.want?.[k]).map(k=>DELIV[k].title).join(', ')||'(nothing chosen)'}.`};
 function addLog(kind,text,task){S.log.push({t:Date.now(),kind,text,task});save()}
 async function askAI(role,task,feedback){
-  if(!sample&&!api.key)throw new Error('The agents cannot think yet. Ask the board to run the setup once.');
+  if(!sample&&!api.key)throw new Error('The team cannot think yet. Ask the manager to add the API key in Manager Settings.');
   if(S.coins<=0)throw new Error('No coins left for this campaign. The board must add budget (Reset this campaign).');
-  const e=S.team[role];const sys=`Agency: ${S.agency}. ${briefText()}${S.kick?'\nDirector\'s kickoff: '+S.kick.slice(0,800):''}\nYou are ${e?e.name:ROLES[role].title}, ${ROLES[role].title} of this agency. Job description: ${e?e.job:ROLES[role].job}\nRules: answer in under 350 words unless the job needs a full HTML or SVG. Be specific to this company. Do not invent facts; mark estimates as estimates.`;
-  const msg=feedback&&feedback.raw?`${sys}\n\n${feedback.raw}`:feedback?`${sys}\n\nTask: ${task}\n\nThe board sent your previous work back with this note: "${feedback}". Redo the task taking the note into account.`:`${sys}\n\nTask: ${task}`;
+  const e=S.team[role];const sys=`Agency: ${S.agency}. ${briefText()}${S.kick?'\nDirector\'s kickoff: '+S.kick.slice(0,800):''}${feedback&&feedback.uses?'\n\nWork already approved by your colleagues (use it, do not contradict it):\n'+feedback.uses:''}\nYou are ${e?e.name:ROLES[role].title}, ${ROLES[role].title} of this agency. Job description: ${e?e.job:ROLES[role].job}\nRules: answer in under 350 words unless the job needs a full HTML or SVG. Be specific to this project. Do not invent facts; mark estimates as estimates.`;
+  const msg=feedback&&feedback.raw?`${sys}\n\n${feedback.raw}`:(feedback&&typeof feedback==='string')?`${sys}\n\nTask: ${task}\n\nThe manager sent your previous work back with this note: "${feedback}". Redo the task taking the note into account.`:`${sys}\n\nTask: ${task}`;
   S.coins--;save();renderCoins();if(!S.t0){S.t0=Date.now();save()}
   const r=sample?await sample(msg,{modelTier:'default'}):await viaApi(msg);return tidy(r.text);
 }
 // ---------- agency + brief ----------
-function renderAgency(){$('aname').value=S.agency;$('chair').value=S.chair;$('rate').value=S.rate;const c=S.client;$('cname').value=c.name;$('cwhat').value=c.what||'';$('caud').value=c.aud;$('cbud').value=c.bud;$('cbrief').value=c.brief;$('cprio').value=c.prio||'';document.querySelectorAll('#wants input').forEach(i=>i.checked=!!(c.want||{})[i.dataset.w]);
+function renderAgency(){$('aname').value=S.agency;$('chair').value=S.chair;$('rate').value=S.rate;const c=S.client;$('cname').value=c.name;$('cwhat').value=c.what||'';$('caud').value=c.aud;$('clang').value=c.lang||'English';$('cbud').value=c.bud;$('cbrief').value=c.brief;$('cprio').value=c.prio||'';document.querySelectorAll('#wants input').forEach(i=>i.checked=!!(c.want||{})[i.dataset.w]);
   $('astats').innerHTML=[['Employees',Object.keys(S.team).length],['Projects done',S.gallery.length],['Tasks this project',S.tasks.length],['Coins left',S.coins]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}
-$('savebrief').onclick=()=>{S.agency=$('aname').value.trim()||'Evergreen Community Agency';S.chair=$('chair').value.trim();S.rate=Math.max(0,+$('rate').value||0);const want={};document.querySelectorAll('#wants input').forEach(i=>want[i.dataset.w]=i.checked);S.client={name:$('cname').value.trim(),what:$('cwhat').value.trim(),aud:$('caud').value.trim(),bud:$('cbud').value.trim(),brief:$('cbrief').value.trim(),prio:$('cprio').value.trim(),want};addLog('brief',`Company brief saved: ${S.client.name||'(no name)'}`);save();$('bmsg').textContent=S.client.name&&S.client.what?'Saved. Go to Work and give the project to the team.':'Give a name and what it does.';renderAgency()};
-$('newclient').onclick=()=>{if(S.tasks.length||S.client.name){S.gallery.push(snapshot())}S.client={name:'',what:'',aud:'',bud:'',brief:'',prio:'',want:{logo:true,website:true,study:true,marketing:true}};S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;S.kick='';save();$('bmsg').textContent='Archived. Describe the new project.';renderAll()};
+$('savebrief').onclick=()=>{const want={};document.querySelectorAll('#wants input').forEach(i=>want[i.dataset.w]=i.checked);S.client={name:$('cname').value.trim(),what:$('cwhat').value.trim(),aud:$('caud').value.trim(),lang:$('clang').value,bud:$('cbud').value.trim(),brief:$('cbrief').value.trim(),prio:$('cprio').value.trim(),want};addLog('brief',`Project assigned by ${S.chair||'the manager'}: ${S.client.name||'(no name)'}`);save();if(S.client.name&&S.client.what){$('bmsg').textContent='Project assigned. Opening the workspace…';renderAgency();if(!S.tasks.length)setTimeout(()=>{location.hash='#tasks'},600)}else{$('bmsg').textContent='Give the project a name and say what the team should create.';renderAgency()}};
+$('newclient').onclick=()=>{if(S.tasks.length||S.client.name){S.gallery.push(snapshot())}S.client={name:'',what:'',aud:'',lang:'English',bud:'',brief:'',prio:'',want:{copy:true,logo:true,poster:true,website:true,marketing:true}};S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;S.kick='';save();$('bmsg').textContent='Archived to the portfolio. Describe the new project.';renderAll()};
 function snapshot(){return {at:Date.now(),client:JSON.parse(JSON.stringify(S.client)),tasks:JSON.parse(JSON.stringify(S.tasks)),log:S.log.slice(),coins:S.coins,rate:S.rate,t0:S.t0,agency:S.agency,chair:S.chair,kick:S.kick}}
 // ---------- team ----------
-function renderTeam(){const chair=`<div class="badge board"><div class="av">★</div><div><b>${esc(S.chair||'You')}</b><small>Board of directors (human)</small></div></div>`;
-  const d=S.team.Director?`<div class="badge"><div class="av">AI</div><div><b>${esc(S.team.Director.name)}</b><small>Creative Director</small></div></div>`:'<p class="note">No Creative Director yet.</p>';
-  const kids=ORDER.filter(r=>r!=='Director'&&S.team[r]).map(r=>`<div class="badge" style="border-color:${rc(r)}"><div class="av" style="background:${rc(r)};color:#fff">AI</div><div><b>${esc(S.team[r].name)}</b><small>${esc(ROLES[r].title)}</small></div></div>`).join('');
+function renderTeam(){const chair=`<div class="badge board"><div class="av">★</div><div><b>${esc(S.chair||'You')}</b><small>Manager (human)</small></div></div>`;
+  const d=S.team.Director?`<div class="badge"><div class="av">AI</div><div><b>${esc(S.team.Director.name)}</b><small>Creative Director${S.kick?' · running the project':''}</small></div></div>`:'<p class="note">No Creative Director yet.</p>';
+  const cur=r=>{const t=S.tasks.filter(x=>x.role===r).sort((a,b)=>b.id-a.id)[0];if(!t)return 'Free · waiting for a project';const d=t.deliv&&DELIV[t.deliv]?DELIV[t.deliv].title:t.text;return t.status==='done'?`Done: ${d}`:t.status==='escalate'||t.status==='review'?`Waiting for the manager: ${d}`:`Working on: ${d}`};
+  const kids=ORDER.filter(r=>r!=='Director'&&S.team[r]).map(r=>`<div class="badge" style="border-color:${rc(r)};flex-direction:column;align-items:flex-start"><div style="display:flex;gap:10px;align-items:center"><div class="av" style="background:${rc(r)};color:#fff">AI</div><div><b>${esc(S.team[r].name)}</b><small>${esc(ROLES[r].title)}</small></div></div><small style="color:${rc(r)};font-weight:600">${esc(cur(r))}</small></div>`).join('');
   $('org').innerHTML=`${chair}<div class="line"></div>${d}<div class="line"></div><div class="kids">${kids||'<p class="note">No agents yet. Hire below.</p>'}</div>`;
   $('erole').innerHTML=ORDER.map(r=>`<option value="${r}">${ROLES[r].title}${S.team[r]?' · '+esc(S.team[r].name):''}</option>`).join('');
   $('tto').innerHTML=ORDER.filter(r=>S.team[r]).map(r=>`<option value="${r}">${esc(S.team[r].name)} · ${ROLES[r].title}</option>`).join('')||'<option value="">Hire someone first</option>';
@@ -264,18 +284,19 @@ function renderTasks(){renderCoins();$('mode').value=S.mode;$('maxr').value=Stri
     let body='';if(t.out){const svg=svgOf(t),html=htmlOf(t);let txt=tidy(t.out);if(svg)txt=txt.replace(svg,'[logo below]');if(html)txt=txt.replace(/```(?:html)?[\s\S]*?```/i,'[home page below]');
       body=(html?`<iframe sandbox="" title="Home page preview" srcdoc="${esc(html)}" style="width:100%;height:420px;border:2px solid var(--line);border-radius:12px;background:#fff;margin-top:10px"></iframe>`:'')+(svg&&window.DOMPurify?`<div class="svgbox">${DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']})}</div>`:'')+`<div class="out">${esc(txt)}</div>`}
     const chat=(t.chat||[]).length?`<p class="k" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:700;margin:12px 0 0">Team discussion · who said what</p><div class="chat">${t.chat.map(m=>`<div class="m ${m.who==='Director'?'ceo':''} ${m.dis?'dis':''} ${m.op?'op':''}" style="border-left-color:${rc(m.who)}"><b style="color:${rc(m.who)}">${esc(m.name)} · ${esc(ROLES[m.who]?.title||m.who)}${m.op?' · opinion':''}${m.round?' · round '+m.round:''}</b>${esc(m.text)}</div>`).join('')}</div>`:'';
-    const two=t.status==='escalate'&&t.alt?`<div class="grid" style="margin-top:10px"><div class="task" style="margin:0;border-color:var(--gold)"><b>Version A · the Director's way</b><p class="note">${esc(t.alt.ra)}</p>${verBody(t.role,t.alt.a)}<div class="row" style="margin-top:8px"><button class="btn gold" data-pick="A" data-id="${t.id}">Side with ${esc(nm('Director'))}: A</button></div></div><div class="task" style="margin:0;border-color:var(--bad)"><b>Version B · ${esc(nm(t.role))}'s way</b><p class="note">${esc(t.alt.rb)}</p>${verBody(t.role,t.alt.b)}<div class="row" style="margin-top:8px"><button class="btn gold" data-pick="B" data-id="${t.id}">Side with ${esc(nm(t.role))}: B</button></div></div></div><div class="row" style="margin-top:8px"><input type="text" maxlength="200" placeholder="Why? (the board's reason)" data-note="${t.id}" style="flex:1;min-width:200px"><button class="btn red" data-redo="${t.id}">Send both back</button></div>`:'';
+    const two=t.status==='escalate'&&t.alt?`<div class="grid" style="margin-top:10px"><div class="task" style="margin:0;border-color:var(--gold)"><b>Version A · the Director's way</b><p class="note">${esc(t.alt.ra)}</p>${verBody(t.role,t.alt.a)}<div class="row" style="margin-top:8px"><button class="btn gold" data-pick="A" data-id="${t.id}">Side with ${esc(nm('Director'))}: A</button></div></div><div class="task" style="margin:0;border-color:var(--bad)"><b>Version B · ${esc(nm(t.role))}'s way</b><p class="note">${esc(t.alt.rb)}</p>${verBody(t.role,t.alt.b)}<div class="row" style="margin-top:8px"><button class="btn gold" data-pick="B" data-id="${t.id}">Side with ${esc(nm(t.role))}: B</button></div></div></div><div class="row" style="margin-top:8px"><input type="text" maxlength="200" placeholder="Why? (the manager's reason)" data-note="${t.id}" style="flex:1;min-width:200px"><button class="btn red" data-redo="${t.id}">Send both back</button></div>`:'';
     if(two)body='';
     const lastDir=[...(t.chat||[])].reverse().find(m=>m.who==='Director'&&/^Change:/.test(m.text)),dirNote=lastDir?lastDir.text.replace(/^Change:\s*/,''):'';
     const ask=t.status==='escalate'?(t.alt?`${esc(nm('Director'))} (Director) asked: “${esc(t.alt.ra)}”. ${esc(nm(t.role))} disagrees: “${esc(t.alt.rb)}”. Who is right? Choose a side.`:`${esc(nm('Director'))} (Director) still asks: “${esc(dirNote)}”. ${esc(nm(t.role))} redid the work ${S.maxr} time${S.maxr>1?'s':''} and ${esc(nm('Director'))} is still not satisfied. Who is right?`):t.status==='review'?`The team finished its discussion. Below is ${esc(nm(t.role))}\'s final version. We need your approval.`:'';
-    const banner=t.status==='escalate'?`<div class="banner b-red">DISAGREEMENT · WE NEED YOUR DECISION<br><span style="font-size:17px;font-weight:600">${ask}</span></div>`:t.status==='review'?`<div class="banner b-gold">FINAL RESULT · WE NEED YOUR APPROVAL<br><span style="font-size:17px;font-weight:600">${ask}</span></div>`:t.status==='done'?`<div class="banner b-green">${t.by==='team'?'AGREEMENT · THE TEAM APPROVED THIS':'APPROVED BY THE BOARD'}<br><span style="font-size:17px;font-weight:600">${esc(t.note||'')}</span></div>`:t.status==='meet'?`<div class="banner b-blue">TEAM MEETING · EVERYONE GIVES AN OPINION…</div>`:t.status==='ceo'?`<div class="banner b-blue">${esc(nm('Director')).toUpperCase()} IS REVIEWING…</div>`:t.status==='doing'?`<div class="banner b-blue">${esc(nm(t.role)).toUpperCase()} IS WORKING…</div>`:'';
+    const banner=t.status==='escalate'?`<div class="banner b-red">DISAGREEMENT · THE MANAGER MUST DECIDE<br><span style="font-size:17px;font-weight:600">${ask}</span></div>`:t.status==='review'?`<div class="banner b-gold">FINAL RESULT · THE MANAGER'S APPROVAL IS NEEDED<br><span style="font-size:17px;font-weight:600">${ask}</span></div>`:t.status==='done'?`<div class="banner b-green">${t.by==='team'?'AGREEMENT · THE TEAM APPROVED THIS':'APPROVED BY THE MANAGER'}<br><span style="font-size:17px;font-weight:600">${esc(t.note||'')}</span></div>`:t.status==='meet'?`<div class="banner b-blue">TEAM MEETING · EVERYONE GIVES AN OPINION…</div>`:t.status==='ceo'?`<div class="banner b-blue">${esc(nm('Director')).toUpperCase()} IS REVIEWING…</div>`:t.status==='doing'?`<div class="banner b-blue">${esc(nm(t.role)).toUpperCase()} IS WORKING…</div>`:'';
     const sides=t.status==='escalate'&&!t.alt?`<div class="row" style="margin-top:10px"><button class="btn gold" data-side="agent" data-id="${t.id}">Side with ${esc(nm(t.role))}: accept this version</button><button class="btn" data-side="director" data-id="${t.id}">Side with ${esc(nm('Director'))}: redo as asked</button></div><p class="note" style="margin:8px 0 0">Or write your own instruction:</p>`:'';
-    const act=two?banner+two:(t.status==='review'||t.status==='escalate')?banner+sides+`<div class="row" style="margin-top:10px;padding:12px;border:2px solid var(--gold);border-radius:12px"><input type="text" maxlength="200" placeholder="${t.status==='escalate'?'Board decision (why?)':'Board note (why?)'}" data-note="${t.id}" style="flex:1;min-width:200px"><button class="btn" data-ok="${t.id}">Approve</button><button class="btn red" data-redo="${t.id}">Send back</button></div>`:t.status==='done'?banner:banner;
+    const act=two?banner+two:(t.status==='review'||t.status==='escalate')?banner+sides+`<div class="row" style="margin-top:10px;padding:12px;border:2px solid var(--gold);border-radius:12px"><input type="text" maxlength="200" placeholder="${t.status==='escalate'?'Manager decision (why?)':'Manager note (why?)'}" data-note="${t.id}" style="flex:1;min-width:200px"><button class="btn" data-ok="${t.id}">Approve</button><button class="btn red" data-redo="${t.id}">Send back</button></div>`:t.status==='done'?banner:banner;
     const head=(t.status==='review'||t.status==='escalate')?'Your decision: ':t.status==='done'?'Approved: ':'In progress: ';
-    return `<div class="task" style="border-left:6px solid ${rc(t.role)}"><div class="h"><h3 style="margin:0">${head}${esc(WHAT[t.role]||t.role)} <span style="color:${rc(t.role)}">· ${esc(nm(t.role))}, ${esc(ROLES[t.role]?.title||t.role)}</span></h3><span class="pill p-${t.status}">${st}${t.rounds>1?' · round '+t.rounds:''}</span></div><p style="margin:6px 0 0" class="note">#${t.id} · ${esc(t.text)}</p>${t.fb?`<p class="note">Last board note: ${esc(t.fb)}</p>`:''}${chat}${act}${two?'':(t.out&&t.status!=='doing'&&t.status!=='meet'&&t.status!=='ceo'?`<p class="k" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:700;margin:12px 0 0">${t.status==='done'?'Approved version':'Final version'} by ${esc(nm(t.role))}${t.rounds>1?' · after '+t.rounds+' rounds':''}</p>`:'')+body}</div>`}).join('')||'<p class="note">No work yet. Save a brief, hire the team, then run the campaign.</p>'}
+    const usesLine=(t.usesIds||[]).length?`<p class="note" style="margin:4px 0 0"><b>Uses colleagues' work:</b> ${t.usesIds.map(id=>{const x=S.tasks.find(y=>y.id===id);return x?`<span style="color:${rc(x.role)};font-weight:700">${esc(nm(x.role))}'s ${esc(DELIV[x.deliv]?.title.toLowerCase()||'work')}</span>`:''}).join(', ')}</p>`:'';
+    return `<div class="task" style="border-left:6px solid ${rc(t.role)}"><div class="h"><h3 style="margin:0">${head}${esc(t.deliv&&DELIV[t.deliv]?DELIV[t.deliv].title:(WHAT[t.role]||t.role))} <span style="color:${rc(t.role)}">· ${esc(nm(t.role))}, ${esc(ROLES[t.role]?.title||t.role)}</span></h3><span class="pill p-${t.status}">${st}${t.rounds>1?' · round '+t.rounds:''}</span></div><p style="margin:6px 0 0" class="note">#${t.id} · assigned by ${esc(nm('Director'))} · ${esc(t.text)}</p>${usesLine}${t.fb?`<p class="note">Last board note: ${esc(t.fb)}</p>`:''}${chat}${act}${two?'':(t.out&&t.status!=='doing'&&t.status!=='meet'&&t.status!=='ceo'?`<p class="k" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:700;margin:12px 0 0">${t.status==='done'?'Approved version':'Final version'} by ${esc(nm(t.role))}${t.rounds>1?' · after '+t.rounds+' rounds':''}</p>`:'')+body}</div>`}).join('')||'<p class="note">No work yet. Save a brief, hire the team, then run the campaign.</p>'}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderTasks()});
 async function run(t,feedback){t.status='doing';t.out='';t.rounds=(t.rounds||0)+1;t.start=Date.now();t.chat=t.chat||[];t.calls=t.calls||0;save();renderTasks();let txt='';
-  try{txt=await askAI(t.role,t.text,feedback);t.calls++;t.out=txt;addLog('result',`${nm(t.role)} delivered #${t.id} (${words(txt)} words)`,t.id);
+  try{const uses=usesText(t);txt=await askAI(t.role,t.text,feedback?(typeof feedback==='string'?{raw:`Task: ${t.text}\n\nThe manager sent your previous work back with this note: "${feedback}". Redo the task taking the note into account.`,uses}:feedback):(uses?{raw:`Task: ${t.text}`,uses}:undefined));t.calls++;t.out=txt;addLog('result',`${nm(t.role)} delivered #${t.id} (${words(txt)} words)`,t.id);
     const discuss=S.mode!=='off'&&S.team.Director&&t.role!=='Director';
     let ops='';
     if(discuss&&S.opin!=='off'&&!feedback){t.status='meet';save();renderTasks();
@@ -285,7 +306,7 @@ async function run(t,feedback){t.status='doing';t.out='';t.rounds=(t.rounds||0)+
         catch(e){addLog('error',`#${t.id}: ${e.message||e}`,t.id);break}}}
     if(discuss){let agreed=false,disagreed=false;
       for(let r=1;r<=S.maxr;r++){t.status='ceo';save();renderTasks();
-        const j=await askAI('Director',t.text,{raw:`Your ${ROLES[t.role].title} ${nm(t.role)} delivered this for the task "${t.text}":\n\n${txt.slice(0,3500)}${ops?'\n\nYour team\'s opinions:'+ops:''}\n\nReview it as the Creative Director, weighing the team\'s opinions. First check that every fact the brief requires (dates, times, place, names, prices, sponsors) is present and correct in the work; then check it fits the audience and the board priorities. Answer EXACTLY one line: "OK" if it is good enough to show the client, or "CHANGE: <one clear sentence of what must change>".`});t.calls++;
+        const j=await askAI('Director',t.text,{raw:`Your ${ROLES[t.role].title} ${nm(t.role)} delivered this for the task "${t.text}":\n\n${txt.slice(0,3500)}${ops?'\n\nYour team\'s opinions:'+ops:''}\n\nReview it as the Creative Director, weighing the team\'s opinions. First check that every fact the brief requires (dates, times, place, names, prices, sponsors) is present and correct in the work; then check it fits the audience and the manager priorities. Answer EXACTLY one line: "OK" if it is good enough to show the client, or "CHANGE: <one clear sentence of what must change>".`});t.calls++;
         const ok=/^\s*OK\b/i.test(j),note=j.replace(/^\s*CHANGE:?\s*/i,'').trim().slice(0,300);
         t.chat.push({who:'Director',name:nm('Director'),round:r,text:ok?'OK, good enough for the client.':'Change: '+note});addLog(ok?'dir-ok':'dir-change',`Director on #${t.id} (round ${r}): ${ok?'OK':note}`,t.id);
         if(ok){agreed=true;break}
@@ -308,66 +329,71 @@ $('mode').onchange=()=>{S.mode=$('mode').value;save()};$('maxr').onchange=()=>{S
 const newTask=(role,text)=>{const t={id:(S.tasks.at(-1)?.id||0)+1,role,text,status:'todo',rounds:0};S.tasks.push(t);return t};
 $('assign').onclick=()=>{const role=$('tto').value,text=$('ttext').value.trim();if(!role||!S.team[role]){$('amsg').textContent='Hire an agent first.';return}if(!text){$('amsg').textContent='Write the task.';return}
   const t=newTask(role,text);addLog('assign',`Board assigned #${t.id} to ${nm(role)}: ${text}`,t.id);$('ttext').value='';$('amsg').textContent='';run(t)};
-$('askceo').onclick=async()=>{if(!S.team.Director){$('amsg').textContent='Hire a Creative Director first.';return}if(!S.client.name||!S.client.what){$('amsg').textContent='Describe the project first (New project tab).';return}
-  const plan=[];for(const k of Object.keys(DELIV))if(S.client.want?.[k])for(const [role,text] of DELIV[k].tasks)if(S.team[role])plan.push({role,text,deliv:k});
+$('askceo').onclick=async()=>{if(!S.team.Director){$('amsg').textContent='Hire a Creative Director first.';return}if(!S.client.name||!S.client.what){$('amsg').textContent='Describe the project first (New Project tab).';return}
+  const plan=[];for(const k of Object.keys(DELIV))if(S.client.want?.[k]&&S.team[DELIV[k].role])plan.push({role:DELIV[k].role,text:DELIV[k].task,deliv:k});
   if(!plan.length){$('amsg').textContent='Choose what the company needs, and hire the team.';return}
   if(S.tasks.some(t=>t.planned)){$('amsg').textContent='This project is already in progress. Decide what is waiting, or use "New project" to start another one.';return}$('amsg').textContent='Kickoff meeting…';$('askceo').disabled=true;
   try{S.kick=(await askAI('Director',`Run the kickoff meeting in under 120 words: say in your own words what this company is, who it is for, what will make it work, and one sentence of direction to each of: ${plan.map(p=>nm(p.role)+' ('+ROLES[p.role].title+')').join(', ')}.`)).trim();addLog('kickoff',`Kickoff: ${S.kick.slice(0,140)}`);
-    for(const p of plan){const t=newTask(p.role,p.text);t.planned=true;t.deliv=p.deliv}addLog('plan',`${plan.length} tasks started for ${Object.keys(DELIV).filter(k=>S.client.want?.[k]).map(k=>DELIV[k].title).join(', ')}`);save();renderTasks();$('amsg').textContent=`${plan.length} tasks. The team is working…`;
-    for(const t of S.tasks.filter(t=>t.status==='todo'&&!t.out))await run(t);$('amsg').textContent='Done. See the Deliverables tab.'}catch(e){$('amsg').textContent=e.message||String(e)}
+    for(const p of plan){const t=newTask(p.role,p.text);t.planned=true;t.deliv=p.deliv}addLog('plan',`${nm('Director')} assigned ${plan.length} tasks: ${plan.map(p=>DELIV[p.deliv].title+' → '+nm(p.role)).join(', ')}`);save();renderTasks();$('amsg').textContent=`${plan.length} tasks. The team is working…`;
+    for(const t of S.tasks.filter(t=>t.status==='todo'&&!t.out))await run(t);$('amsg').textContent='Done. See Project Deliverables.'}catch(e){$('amsg').textContent=e.message||String(e)}
   $('askceo').disabled=false};
 $('tasks').onclick=e=>{const sd=e.target.closest('[data-side]');if(sd){const id=+sd.dataset.id,t=S.tasks.find(x=>x.id===id),note=($('tasks').querySelector(`[data-note="${id}"]`)||{}).value?.trim()||'';
-    if(sd.dataset.side==='agent'){t.status='done';t.by='board';t.note=`Board sided with ${nm(t.role)}${note?': '+note:''}`;addLog('decision',`Board sided with ${nm(t.role)} over ${nm('Director')} on #${id}${note?': '+note:''}`,id);save();renderTasks();renderAgency()}
-    else{const lastDir=[...(t.chat||[])].reverse().find(m=>m.who==='Director'&&/^Change:/.test(m.text));const dn=lastDir?lastDir.text.replace(/^Change:\s*/,''):'Do what the Director asked.';t.fb=`The board sides with the Director: ${dn}${note?' · '+note:''}`;t.alt=null;addLog('decision',`Board sided with ${nm('Director')} on #${id}: ${dn}${note?' · '+note:''}`,id);run(t,t.fb)}return}
+    if(sd.dataset.side==='agent'){t.status='done';t.by='board';t.note=`Manager sided with ${nm(t.role)}${note?': '+note:''}`;addLog('decision',`Manager sided with ${nm(t.role)} over ${nm('Director')} on #${id}${note?': '+note:''}`,id);save();renderTasks();renderAgency()}
+    else{const lastDir=[...(t.chat||[])].reverse().find(m=>m.who==='Director'&&/^Change:/.test(m.text));const dn=lastDir?lastDir.text.replace(/^Change:\s*/,''):'Do what the Director asked.';t.fb=`The manager sides with the Director: ${dn}${note?' · '+note:''}`;t.alt=null;addLog('decision',`Manager sided with ${nm('Director')} on #${id}: ${dn}${note?' · '+note:''}`,id);run(t,t.fb)}return}
   const pk=e.target.closest('[data-pick]');if(pk){const id=+pk.dataset.id,t=S.tasks.find(x=>x.id===id),v=pk.dataset.pick,note=($('tasks').querySelector(`[data-note="${id}"]`)||{}).value?.trim()||'';
-    t.out=v==='A'?t.alt.a:t.alt.b;t.status='done';t.by='board';t.pick=v;t.note=`Board chose ${v} (${v==='A'?"the Director's way":nm(t.role)+"'s way"})${note?': '+note:''}`;addLog('decision',`Board chose version ${v} over ${v==='A'?'B':'A'} for #${id}${note?': '+note:''}`,id);save();renderTasks();renderAgency();return}
+    t.out=v==='A'?t.alt.a:t.alt.b;t.status='done';t.by='board';t.pick=v;t.note=`Manager chose ${v} (${v==='A'?"the Director's way":nm(t.role)+"'s way"})${note?': '+note:''}`;addLog('decision',`Manager chose version ${v} over ${v==='A'?'B':'A'} for #${id}${note?': '+note:''}`,id);save();renderTasks();renderAgency();return}
   const ok=e.target.closest('[data-ok]'),rd=e.target.closest('[data-redo]');if(!ok&&!rd)return;const id=+(ok||rd).dataset[ok?'ok':'redo'],t=S.tasks.find(x=>x.id===id),note=($('tasks').querySelector(`[data-note="${id}"]`)||{}).value?.trim()||'';
-  if(ok){const was=t.status;t.status='done';t.by='board';t.note=note;addLog('approve',`Board approved #${id}${was==='escalate'?' (settled the disagreement)':''}${note?': '+note:''}`,id);save();renderTasks();renderAgency()}
-  else{if(!note){const i=$('tasks').querySelector(`[data-note="${id}"]`);if(i){i.placeholder='A note is required to send work back';i.focus()}return}t.fb=note;t.alt=null;addLog('redo',`Board sent back #${id}: ${note}`,id);run(t,note)}};
+  if(ok){const was=t.status;t.status='done';t.by='board';t.note=note;addLog('approve',`Manager approved #${id}${was==='escalate'?' (settled the disagreement)':''}${note?': '+note:''}`,id);save();renderTasks();renderAgency()}
+  else{if(!note){const i=$('tasks').querySelector(`[data-note="${id}"]`);if(i){i.placeholder='A note is required to send work back';i.focus()}return}t.fb=note;t.alt=null;addLog('redo',`Manager sent back #${id}: ${note}`,id);run(t,note)}};
 // ---------- campaign sheet ----------
 const latest=(tasks,role)=>tasks.filter(t=>t.role===role&&t.out&&!String(t.out).startsWith('Error')).sort((a,b)=>(b.status==='done')-(a.status==='done')||b.id-a.id)[0];
 const line=(t,re)=>t?((t.out.match(re)||[])[1]||'').trim():'';
 const costOf=t=>t?+((t.out.match(/COST:\s*\$?\s*([\d,]+)/i)||[])[1]||'').replace(/,/g,'')||0:0;
-function sheetHTML(snap){const c=snap.client,T=snap.tasks,art=latest(T,'Art'),copy=latest(T,'Copy'),web=latest(T,'Web'),strat=latest(T,'Strategist'),mk=latest(T,'Marketing');
-  if(!c.name&&!T.length)return '<p class="note">No project yet. Describe one in the New project tab and give it to the team in Work.</p>';
-  const svg=art?svgOf(art):null,html=web?htmlOf(web):null;
-  const slogan=line(copy,/SLOGAN:\s*(.+)/i).replace(/^["“]|["”]$/g,'');
-  const colors=(line(art,/COLORS?:\s*(.+)/i).match(/#[0-9a-f]{3,6}/gi)||[]).slice(0,6);
+function sheetHTML(snap){const c=snap.client,T=snap.tasks;
+  if(!c.name&&!T.length)return '<p class="note">No project yet. Describe one in the New Project tab and assign it to the team.</p>';
+  const byD=k=>T.filter(t=>t.deliv===k&&t.out&&!String(t.out).startsWith('Error')).sort((a,b)=>(b.status==='done')-(a.status==='done')||b.id-a.id)[0];
+  const copy=byD('copy'),logo=byD('logo'),poster=byD('poster'),video=byD('video'),web=byD('website'),strat=byD('study'),mk=byD('marketing');
+  const slogan=line(copy,/SLOGAN:\s*(.+)/i).replace(/^["“]|["”]$/g,'');const caption=line(copy,/caption:?\s*(.+)/i);
+  const colors=(line(logo,/COLORS?:\s*(.+)/i).match(/#[0-9a-f]{3,6}/gi)||[]).slice(0,6);
   const adbud=+(((mk?mk.out:'').match(/BUDGET:\s*\$?\s*([\d,]+)/i)||[])[1]||'').replace(/,/g,'')||0;
   const calls=COINS-snap.coins,mins=snap.t0?Math.max(1,Math.round((Math.max(...T.map(t=>(t.start||0)+(t.secs||0)*1000),snap.t0)-snap.t0)/60000)):0;
   const dis=snap.log.filter(l=>l.kind==='escalate').length,decs=snap.log.filter(l=>l.kind==='decision'),agreed=snap.log.filter(l=>l.kind==='team-approve').length,ops=snap.log.filter(l=>l.kind==='opinion').length,pending=T.filter(t=>t.status!=='done').length;
   const fee=calls*(snap.rate||0);
-  const quote=[['Logo & brand (design)',costOf(art)],['Slogan, texts, ad script',costOf(copy)],['Website',costOf(web)],['Business study',costOf(strat)],['Marketing plan',costOf(mk)]].filter(q=>q[1]>0);const qsum=quote.reduce((a,q)=>a+q[1],0);
+  const quote=Object.keys(DELIV).map(k=>[DELIV[k].title,costOf(byD(k))]).filter(q=>q[1]>0);const qsum=quote.reduce((a,q)=>a+q[1],0);
+  const svgBox=(t,w)=>{const sv=t?svgOf(t):null;return sv&&window.DOMPurify?`<div class="logo" style="max-width:${w}px">${DOMPurify.sanitize(sv,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']})}</div>`:''};
   const clean=t=>{let o=tidy(t.out);const sv=svgOf(t);if(sv)o=o.replace(sv,'');o=o.replace(/```(?:html)?[\s\S]*?```/gi,'[home page shown above]');return o.trim()};
   const box=(t,label)=>t?`<div class="box">${esc(clean(t))}</div>`:`<p class="note">${label} not delivered yet.</p>`;
-  return `<p class="k">Deliverables</p><h2>${esc(c.name||'(company)')}</h2><p style="margin:0;color:#5b6480">${esc(c.what||'')}${c.aud?' · for '+esc(c.aud):''}</p>
+  const who=t=>t?` · ${esc(nm(t.role))}`:'';
+  const html=web?htmlOf(web):null;
+  return `<p class="k">Project deliverables</p><h2>${esc(c.name||'(project)')}</h2><p style="margin:0;color:#5b6480"><b>Request:</b> ${esc(c.what||'')}${c.aud?' · for '+esc(c.aud):''}${c.lang?' · in '+esc(c.lang):''}${c.brief?' · '+esc(c.brief):''}</p>
   ${snap.kick?`<p class="k">Kickoff by ${esc(nm('Director'))}</p><div class="box">${esc(snap.kick)}</div>`:''}
-  ${pending?`<p class="notice">${pending} task(s) still in progress or waiting for the board.</p>`:''}
-  <div class="grid" style="margin-top:8px"><div><p class="k">Logo · ${esc(nm('Art'))}</p>${svg&&window.DOMPurify?`<div class="logo">${DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']})}</div>`:'<p class="note">Logo not delivered yet.</p>'}${colors.length?`<p style="margin:10px 0 0">${colors.map(h=>`<span class="sw" style="background:${esc(h)}"></span>`).join('')}<span class="note" style="display:inline">${esc(colors.join(' '))}</span></p>`:''}</div>
-  <div><p class="k">Slogan · ${esc(nm('Copy'))}</p><p class="slogan">${esc(slogan||'—')}</p>${box(copy,'Copy')}</div></div>
-  <p class="k">Shape and colour study · ${esc(nm('Art'))}</p>${box(art,'Study')}
-  <p class="k">Website · ${esc(nm('Web'))}</p>${html?`<iframe sandbox="" title="Home page" srcdoc="${esc(html)}"></iframe>`:''}${box(web,'Website')}
-  <p class="k">Business study · ${esc(nm('Strategist'))}</p>${box(strat,'Business study')}
-  <p class="k">Marketing plan · ${esc(nm('Marketing'))}</p>${box(mk,'Marketing plan')}
+  ${pending?`<p class="notice">${pending} task(s) still in progress or waiting for the manager.</p>`:''}
+  ${c.want?.copy?`<p class="k">Text &amp; captions${who(copy)}</p>${slogan?`<p class="slogan">${esc(slogan)}</p>`:''}${box(copy,'Text')}`:''}
+  ${c.want?.logo?`<div class="grid" style="margin-top:8px"><div><p class="k">Logo${who(logo)}</p>${svgBox(logo,360)||'<p class="note">Logo not delivered yet.</p>'}${colors.length?`<p style="margin:10px 0 0">${colors.map(h=>`<span class="sw" style="background:${esc(h)}"></span>`).join('')}<span class="note" style="display:inline">${esc(colors.join(' '))}</span></p>`:''}</div><div><p class="k">Shape and colour study</p>${box(logo,'Study')}</div></div>`:''}
+  ${c.want?.poster?`<p class="k">Poster${who(poster)}</p>${svgBox(poster,420)||''}${box(poster,'Poster')}`:''}
+  ${c.want?.video?`<p class="k">Video script (20 s)${who(video)}</p>${box(video,'Video script')}`:''}
+  ${c.want?.website?`<p class="k">Website · home page${who(web)}</p>${html?`<iframe sandbox="" title="Home page" srcdoc="${esc(html)}"></iframe>`:''}${box(web,'Website')}`:''}
+  ${c.want?.study?`<p class="k">Business study${who(strat)}</p>${box(strat,'Business study')}`:''}
+  ${c.want?.marketing?`<p class="k">Marketing plan${who(mk)}</p>${box(mk,'Marketing plan')}`:''}
   <p class="k">What this project cost our agency</p>
-  <div class="cost"><div><b>${calls}</b><span>AI calls (coins)</span></div><div><b>${mins||'–'}</b><span>minutes of work</span></div><div><b>${ops}</b><span>opinions given in team meetings</span></div><div><b>${agreed}</b><span>deliverables the team agreed on</span></div><div><b>${dis}</b><span>disagreements the board settled</span></div></div>${decs.length?`<p class="k">Board decisions</p><div class="box">${esc(decs.map(d=>d.text).join('\n'))}</div>`:''}
-  <p class="k">Quote to the founder (what this would cost from real professionals)</p>
+  <div class="cost"><div><b>${calls}</b><span>AI calls (coins)</span></div><div><b>${mins||'–'}</b><span>minutes of work</span></div><div><b>${ops}</b><span>opinions in team meetings</span></div><div><b>${agreed}</b><span>deliverables the team agreed on</span></div><div><b>${dis}</b><span>disagreements the manager settled</span></div></div>${decs.length?`<p class="k">Manager decisions</p><div class="box">${esc(decs.map(d=>d.text).join('\n'))}</div>`:''}
+  <p class="k">Quote (what this would cost from real professionals)</p>
   <div class="cost">${quote.map(q=>`<div><b>$${q[1].toLocaleString()}</b><span>${esc(q[0])}</span></div>`).join('')}<div><b>$${fee.toLocaleString()}</b><span>agency fee: ${calls} calls × $${snap.rate||0}</span></div><div style="background:#d9a521;color:#1b2a5a"><b>$${(qsum+fee).toLocaleString()}</b><span>total quote</span></div></div>
-  ${adbud?`<p class="note" style="color:#5b6480">Plus $${adbud.toLocaleString()} of ad spending in the marketing plan${c.bud?' · the founder has $'+esc(c.bud)+' to start':''}.</p>`:''}
-  <p class="note" style="color:#5b6480">Made by ${esc(snap.agency)} · board: ${esc(snap.chair||'the student')} · every agent is an AI; the board is human. Prices are the agents' estimates.</p>`}
+  ${adbud?`<p class="note" style="color:#5b6480">Plus $${adbud.toLocaleString()} of ad spending in the marketing plan${c.bud?' · budget given: $'+esc(c.bud):''}.</p>`:''}
+  <p class="note" style="color:#5b6480">Made by ${esc(snap.agency)} · manager: ${esc(snap.chair||'the student')} · every employee is an AI; the manager is human. Prices are the team's estimates.</p>`}
 let viewing=null;
-function renderSheet(){$('sheet').innerHTML=sheetHTML(viewing||S);$('cmsg').innerHTML=viewing?'Showing a past project. <button class="btn ghost" id="backcur" style="min-height:36px;padding:6px 12px">Back to the current project</button>':'';const bb=$('backcur');if(bb)bb.onclick=()=>{viewing=null;renderSheet()}}
+function renderSheet(){$('sheet').innerHTML=sheetHTML(viewing||S);$('cmsg').innerHTML=viewing?'Showing a project from the portfolio. <button class="btn ghost" id="backcur" style="min-height:36px;padding:6px 12px">Back to the current project</button>':'';const bb=$('backcur');if(bb)bb.onclick=()=>{viewing=null;renderSheet()}}
 $('print').onclick=()=>window.print();
 // ---------- gallery ----------
-function renderGallery(){$('gal').innerHTML=S.gallery.map((g,i)=>{const a=latest(g.tasks,'Art'),svg=a?svgOf(a):null;return `<div class="c" data-g="${i}" role="button" tabindex="0"><div class="logo">${svg&&window.DOMPurify?DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']}):'<span class="note">no logo</span>'}</div><b>${esc(g.client.name||'(client)')}</b><p class="note">${esc(g.client.what||'')}</p><p class="note">${new Date(g.at).toLocaleDateString()} · ${COINS-g.coins} calls · ${g.log.filter(l=>l.kind==='escalate').length} disagreements</p></div>`}).join('')||'<p class="note">No past projects yet. Use "New project" to archive the current one.</p>'}
+function renderGallery(){$('gal').innerHTML=S.gallery.map((g,i)=>{const a=g.tasks.filter(t=>t.out&&/<svg/i.test(t.out)).sort((x,y)=>(x.deliv==='poster')-(y.deliv==='poster'))[0],svg=a?svgOf(a):null;return `<div class="c" data-g="${i}" role="button" tabindex="0"><div class="logo">${svg&&window.DOMPurify?DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']}):'<span class="note">no visual</span>'}</div><b>${esc(g.client.name||'(project)')}</b><p class="note">${esc(g.client.what||'')}</p><p class="note">${new Date(g.at).toLocaleDateString()} · ${COINS-g.coins} calls · ${g.log.filter(l=>l.kind==='escalate').length} disagreements</p></div>`}).join('')||'<p class="note">No projects in the portfolio yet. Finish one, then use "New project" to archive it.</p>'}
 const openG=e=>{const c=e.target.closest('[data-g]');if(!c)return;viewing=S.gallery[+c.dataset.g];location.hash='#campaign';renderSheet()};$('gal').onclick=openG;$('gal').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openG(e)}};
 // ---------- board log ----------
 function renderLog(){const c=k=>S.log.filter(l=>l.kind===k).length;
   const agreed=c('team-approve'),dis=c('escalate'),decs=S.log.filter(l=>l.kind==='decision'||l.kind==='approve'||l.kind==='redo').length,ops=c('opinion');
-  $('bstats').innerHTML=[['Agreements',agreed,'the team approved without the board'],['Disagreements',dis,'came to the board'],['Board decisions',decs,'made by '+(S.chair||'the board')],['Opinions',ops,'given in team meetings'],['AI calls',COINS-S.coins,'coins used']].map(([k,v,d])=>`<div class="stat"><b>${v}</b><span>${k}</span><span style="display:block">${d}</span></div>`).join('');
+  $('bstats').innerHTML=[['Agreements',agreed,'settled by the team'],['Disagreements',dis,'came to the manager'],['Manager decisions',decs,'made by '+(S.chair||'the manager')],['Opinions',ops,'given in team meetings'],['AI calls',COINS-S.coins,'coins used']].map(([k,v,d])=>`<div class="stat"><b>${v}</b><span>${k}</span><span style="display:block">${d}</span></div>`).join('');
   const ev=(cls,sym,who,text)=>`<div class="ev"><div class="ic ${cls}">${sym}</div><div>${who?`<b style="color:${rc(who)}">${esc(nm(who))}</b> · `:''}${text}</div></div>`;
   $('record').innerHTML=S.tasks.map(t=>{const rows=[];
-    rows.push(ev('n','1',t.role,`delivered the ${esc(WHAT[t.role]||t.role).toLowerCase()}${t.calls?` (${t.calls} AI calls)`:''}.`));
+    rows.push(ev('n','1',t.role,`delivered the ${esc(t.deliv&&DELIV[t.deliv]?DELIV[t.deliv].title:(WHAT[t.role]||t.role)).toLowerCase()}${t.calls?` (${t.calls} AI calls)`:''}${(t.usesIds||[]).length?`, using ${t.usesIds.map(id=>{const x=S.tasks.find(y=>y.id===id);return x?nm(x.role)+"'s "+(DELIV[x.deliv]?.title.toLowerCase()||'work'):''}).join(' and ')}`:''}.`));
     for(const m of (t.chat||[])){
       if(m.op)rows.push(ev('b','💬',m.who,`opinion: ${esc(m.text)}`));
       else if(m.who==='Director'&&/^OK/.test(m.text))rows.push(ev('g','✔','Director',`approved it${m.round?' (round '+m.round+')':''}.`));
@@ -383,31 +409,31 @@ function renderLog(){const c=k=>S.log.filter(l=>l.kind===k).length;
       if(l.kind==='redo')rows.push(ev('y','↩',null,`<b>${esc(S.chair||'The board')} sent it back:</b> ${esc(l.text.replace(/^Board sent back #\d+:\s*/,''))}`));
       if(l.kind==='team-approve')rows.push(ev('g','✔',null,`<b>Agreement.</b> Approved by the team; the board was not needed.`));}
     const st=t.status==='done'?(t.by==='team'?'<span class="tag ok">Agreed by the team</span>':'<span class="tag gold">Decided by the board</span>'):(t.status==='escalate'?'<span class="tag bad">Waiting for the board</span>':'<span class="tag gold">In progress</span>');
-    return `<div class="rec" style="border-left:6px solid ${rc(t.role)}"><h3>${esc(WHAT[t.role]||t.role)} <span style="color:${rc(t.role)}">· ${esc(nm(t.role))}</span> ${st}</h3>${rows.join('')}</div>`}).join('')||'<p class="note">Nothing yet. Start a company in Work.</p>';
+    return `<div class="rec" style="border-left:6px solid ${rc(t.role)}"><h3>${esc(t.deliv&&DELIV[t.deliv]?DELIV[t.deliv].title:(WHAT[t.role]||t.role))} <span style="color:${rc(t.role)}">· ${esc(nm(t.role))}</span> ${st}</h3>${rows.join('')}</div>`}).join('')||'<p class="note">Nothing yet. Start a company in Work.</p>';
   $('log').innerHTML=S.log.slice().reverse().map(l=>`<li><span class="mono" style="color:var(--soft)">${new Date(l.t).toLocaleString()}</span> · <b>${esc(l.kind)}</b> · ${esc(l.text)}</li>`).join('')||'<li class="note">Nothing yet.</li>'}
 $('copylog').onclick=async()=>{const csv='time,kind,task,text\n'+S.log.map(l=>[new Date(l.t).toISOString(),l.kind,l.task||'',JSON.stringify(l.text)].join(',')).join('\n');try{await navigator.clipboard.writeText(csv);$('lmsg').textContent='Copied.'}catch(e){$('lmsg').textContent='Copy blocked by the browser.'}};
 let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to reset this project';setTimeout(()=>{armed=false;$('reset').textContent='Reset this campaign'},4000);return}S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;S.kick='';save();armed=false;$('reset').textContent='Reset this project';renderAll()};
 // ---------- experiment ----------
 function renderExp(){$('exp').innerHTML=S.exp.map((r,i)=>`<tr><td>${esc(r.run)}</td><td>${r.calls}</td><td>${r.secs}</td><td>${r.words}</td><td>${r.redos}</td><td><input type="text" value="${esc(r.q||'')}" data-q="${i}" style="width:60px;padding:4px;text-align:right" aria-label="quality"></td></tr>`).join('')||'<tr><td colspan="6" class="note" style="text-align:left">No runs yet.</td></tr>'}
 $('exp').oninput=e=>{const q=e.target.closest('[data-q]');if(q){S.exp[+q.dataset.q].q=q.value.slice(0,3);save()}};
-async function runA(){if(!S.client.name){$('expout').textContent='Describe the company first.';return}const t0=Date.now();$('expout').innerHTML='<p class="note">Running A…</p>';
-  try{const txt=await askAI('Director',`Build the WHOLE company yourself, alone, in one answer: slogan, a simple SVG logo with colours, a short business study with costs and prices, a one-page HTML and a marketing plan with budget.`);
-    S.exp.push({run:'A · one agent',calls:1,secs:Math.round((Date.now()-t0)/1000),words:words(txt),redos:0});save();renderExp();$('expout').innerHTML=`<div class="out">${esc(txt)}</div>`}catch(e){$('expout').textContent=e.message||String(e)}}
-async function runB(){if(!S.team.Director||!S.client.name){$('expout').textContent='Needs a Director and a company.';return}const staff=ORDER.filter(r=>r!=='Director'&&S.team[r]);const t0=Date.now();let calls=0,wd=0,redos=0,out='';$('expout').innerHTML='<p class="note">Running B: the Director plans, agents work, the Director judges…</p>';
-  try{const plan=await askAI('Director',`Plan this company into tasks. Agents (role codes): ${staff.join(', ')}. Answer ONLY lines "CODE: task", one per agent.`);calls++;
+async function runA(){if(!S.client.name){$('expout').textContent='Describe the project first.';return}const t0=Date.now();$('expout').innerHTML='<p class="note">Running A…</p>';
+  try{const txt=await askAI('Director',`Do the WHOLE project yourself, alone, in one answer: the text and caption, a simple SVG logo with colours, a poster idea, a one-page HTML and a marketing plan with budget.`);
+    S.exp.push({run:'A · one AI employee',calls:1,secs:Math.round((Date.now()-t0)/1000),words:words(txt),redos:0});save();renderExp();$('expout').innerHTML=`<div class="out">${esc(txt)}</div>`}catch(e){$('expout').textContent=e.message||String(e)}}
+async function runB(){if(!S.team.Director||!S.client.name){$('expout').textContent='Needs a Director and a project.';return}const staff=ORDER.filter(r=>r!=='Director'&&S.team[r]);const t0=Date.now();let calls=0,wd=0,redos=0,out='';$('expout').innerHTML='<p class="note">Running B: the Director plans, agents work, the Director judges…</p>';
+  try{const plan=await askAI('Director',`Plan this project into tasks. Employees (role codes): ${staff.join(', ')}. Answer ONLY lines "CODE: task", one per employee.`);calls++;
     for(const ln of plan.split('\n')){const m=ln.match(/^\s*[-*\d.]*\s*([A-Za-z]+)\s*:\s*(.+)$/);if(!m||!S.team[m[1]]||m[1]==='Director')continue;
       let res=await askAI(m[1],m[2]);calls++;const judge=await askAI('Director',m[2],{raw:`Your ${ROLES[m[1]].title} delivered this for the task "${m[2]}":\n\n${res.slice(0,3000)}\n\nAnswer exactly "APPROVE" or "REDO: <one-sentence note>".`});calls++;
       if(/^\s*REDO/i.test(judge)){redos++;res=await askAI(m[1],m[2],judge.replace(/^\s*REDO:?\s*/i,''));calls++}
       wd+=words(res);out+=`\n\n[${ROLES[m[1]].title}] ${m[2]}\n${res}`}
-    S.exp.push({run:'B · AI board',calls,secs:Math.round((Date.now()-t0)/1000),words:wd,redos});save();renderExp();$('expout').innerHTML=`<div class="out">${esc(out.trim())}</div>`}catch(e){$('expout').textContent=e.message||String(e)}}
+    S.exp.push({run:'B · team, AI manager',calls,secs:Math.round((Date.now()-t0)/1000),words:wd,redos});save();renderExp();$('expout').innerHTML=`<div class="out">${esc(out.trim())}</div>`}catch(e){$('expout').textContent=e.message||String(e)}}
 $('runA').onclick=runA;$('runB').onclick=runB;
 $('recC').onclick=()=>{const done=S.tasks.filter(t=>t.status==='done');if(!done.length){$('expout').textContent='Approve some work in the Work tab first.';return}
-  S.exp.push({run:'C · team + human board',calls:done.reduce((a,t)=>a+(t.calls||1),0)+S.log.filter(l=>l.kind==='kickoff').length,secs:done.reduce((a,t)=>a+(t.secs||0),0),words:done.reduce((a,t)=>a+words(t.out),0),redos:S.log.filter(l=>l.kind==='redo'||l.kind==='dir-change').length});save();renderExp()};
+  S.exp.push({run:'C · team + human manager',calls:done.reduce((a,t)=>a+(t.calls||1),0)+S.log.filter(l=>l.kind==='kickoff').length,secs:done.reduce((a,t)=>a+(t.secs||0),0),words:done.reduce((a,t)=>a+words(t.out),0),redos:S.log.filter(l=>l.kind==='redo'||l.kind==='dir-change').length});save();renderExp()};
 // ---------- routing ----------
 function renderAll(){renderKey();renderAgency();renderTeam();renderTasks();renderSheet();renderGallery();renderLog();renderExp()}
-function route(){const h=location.hash.slice(1);if(h==='setup'){setTimeout(()=>{$('keycard').style.display='';$('keycard').scrollIntoView()},50)}const v=['agency','team','tasks','campaign','gallery','board','experiment'].includes(h)?h:'agency';if(v!=='campaign')viewing=null;
+function route(){let h=location.hash.slice(1);if(h==='setup')h='manager';let v=['agency','team','tasks','campaign','gallery','board','experiment','manager'].includes(h)?h:'agency';if(v!=='campaign')viewing=null;
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderAll()}
+  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v||(v==='manager'&&a.getAttribute('href')==='#manager'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderAll()}
 window.addEventListener('hashchange',route);route();
 }
 </script>
