@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     S=lambda: pg.evaluate("()=>JSON.parse(localStorage.getItem('eca-v2'))")
     settle=lambda: pg.wait_for_function("()=>{const s=JSON.parse(localStorage.getItem('eca-v2'));return s.tasks.length>0&&!s.tasks.some(t=>['doing','ceo','meet'].includes(t.status))&&!document.getElementById('askceo').disabled}",timeout=30000)
     pg.goto(URL);pg.evaluate("()=>localStorage.clear()");pg.reload()
-    pg.fill('#chair','Ali');pg.fill('#cname','Cedar Kids');pg.fill('#cwhat','T-shirts and stickers about the Lebanese cedar');pg.fill('#caud','students and parents');pg.fill('#cbud','500');pg.fill('#cbrief','Sold at the school fair. Profits plant cedars.');pg.fill('#cprio','the cedar must be in the logo');pg.click('#savebrief')
+    pg.fill('#chair','Ali');pg.fill('#cname','Cedar Kids');pg.fill('#cwhat','T-shirts and stickers about the Lebanese cedar');pg.click('details summary');pg.fill('#caud','students and parents');pg.fill('#cbud','500');pg.fill('#cbrief','Sold at the school fair. Profits plant cedars.');pg.fill('#cprio','the cedar must be in the logo');pg.click('#savebrief')
     s=S();check(s['client']['what'].startswith('T-shirts') and all(s['client']['want'].values()),'company saved with wants')
     pg.goto(URL+'#team');pg.click('#hireall');check(len(S()['team'])==6 and 'Business Strategist' in pg.inner_text('#org'),'6 agents incl. Strategist')
     pg.goto(URL+'#tasks');pg.click('#askceo');settle()

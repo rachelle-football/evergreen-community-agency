@@ -87,19 +87,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
   </div>
   <div class="row" style="margin-top:12px"><button class="btn" id="savekey">Save key</button><button class="btn ghost" id="clearkey">Remove key</button><span class="note" id="kmsg"></span></div>
  </div>
- <div class="card"><h2>2 · The new company</h2><p class="note">A visitor describes the company they dream of. The agency builds it.</p>
+ <div class="card"><h2>2 · The new company</h2><p class="note">A visitor gives a name and what the company does. The agency works out everything else: customers, costs, prices, look.</p>
   <div class="grid" style="margin-top:12px">
    <div><label class="l" for="cname">Company name</label><input type="text" id="cname" maxlength="60" placeholder="e.g. Cedar Kids"></div>
-   <div><label class="l" for="cwhat">What the company does (its specialty)</label><input type="text" id="cwhat" maxlength="120" placeholder="e.g. T-shirts and stickers about the Lebanese cedar"></div>
+   <div><label class="l" for="cwhat">What it does (its domain)</label><input type="text" id="cwhat" maxlength="120" placeholder="e.g. T-shirts and stickers about the Lebanese cedar"></div>
   </div>
-  <div class="grid" style="margin-top:12px">
-   <div><label class="l" for="caud">Customers</label><input type="text" id="caud" maxlength="80" placeholder="e.g. students and parents of Evergreen"></div>
-   <div><label class="l" for="cbud">Money the founder can spend to start ($)</label><input type="number" id="cbud" min="0" step="50" placeholder="e.g. 500"></div>
-  </div>
-  <label class="l" for="cbrief" style="margin-top:12px">More about it: the feel, the place, prices, anything that must appear</label>
-  <textarea id="cbrief" maxlength="600" placeholder="e.g. Sold at the school fair in March and online. Warm, Lebanese, a bit funny. Profits plant cedar trees."></textarea>
-  <label class="l" for="cprio" style="margin-top:12px">Board priorities (what matters most if the team must choose)</label>
-  <input type="text" id="cprio" maxlength="200" placeholder="e.g. simple and cheap beats fancy; the cedar must be in the logo">
   <label class="l" style="margin-top:12px">What the company needs</label>
   <div class="row" id="wants" style="gap:18px">
    <label class="chk"><input type="checkbox" data-w="logo" checked> Logo &amp; brand identity</label>
@@ -107,6 +99,16 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
    <label class="chk"><input type="checkbox" data-w="study" checked> Business study</label>
    <label class="chk"><input type="checkbox" data-w="marketing" checked> Marketing plan</label>
   </div>
+  <details style="margin-top:12px"><summary class="note" style="cursor:pointer">Optional: more details for the team</summary>
+  <div class="grid" style="margin-top:12px">
+   <div><label class="l" for="caud">Customers (if you already know)</label><input type="text" id="caud" maxlength="80" placeholder="leave empty: the Strategist decides"></div>
+   <div><label class="l" for="cbud">Money to start ($, if you know)</label><input type="number" id="cbud" min="0" step="50" placeholder="leave empty: the Strategist estimates"></div>
+  </div>
+  <label class="l" for="cbrief" style="margin-top:12px">Anything that must appear (place, prices, feel)</label>
+  <textarea id="cbrief" maxlength="600" placeholder="optional"></textarea>
+  <label class="l" for="cprio" style="margin-top:12px">Board priorities (what matters most if the team must choose)</label>
+  <input type="text" id="cprio" maxlength="200" placeholder="optional, e.g. simple and cheap beats fancy">
+  </details>
   <div class="row" style="margin-top:12px"><button class="btn gold" id="savebrief">Save</button><button class="btn ghost" id="newclient">New company (archive this one)</button><span class="note" id="bmsg"></span></div>
  </div>
 </section>
@@ -208,7 +210,7 @@ async function viaApi(msg){const r=await fetch('https://api.anthropic.com/v1/mes
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error('API: '+(j.error?.message||r.status));return {text:(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('')}}
 const words=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
 const nm=r=>S.team[r]?.name||ROLES[r]?.title||r;
-const briefText=()=>{const c=S.client;return `New company: ${c.name||'(no name yet)'}. What it does: ${c.what||'(not given)'}. Customers: ${c.aud||'(not given)'}. Money to start: ${c.bud?'$'+c.bud:'(not given)'}.\nMore: ${c.brief||'(none)'}${c.prio?'\nBoard priorities: '+c.prio:''}\nThe company needs: ${Object.keys(DELIV).filter(k=>c.want?.[k]).map(k=>DELIV[k].title).join(', ')||'(nothing chosen)'}.`};
+const briefText=()=>{const c=S.client;return `New company: ${c.name||'(no name yet)'}. What it does: ${c.what||'(not given)'}.${c.aud?' Customers: '+c.aud+'.':' Customers: not given; the agency decides who they are (a school community in Lebanon is the default) and says so.'}${c.bud?' Money to start: $'+c.bud+'.':' Money to start: not given; the Strategist estimates what is needed.'}${c.brief?'\nMust appear: '+c.brief:''}${c.prio?'\nBoard priorities: '+c.prio:'\nBoard priorities: none given; keep it simple, honest and affordable for a school community.'}\nThe company needs: ${Object.keys(DELIV).filter(k=>c.want?.[k]).map(k=>DELIV[k].title).join(', ')||'(nothing chosen)'}.`};
 function addLog(kind,text,task){S.log.push({t:Date.now(),kind,text,task});save()}
 async function askAI(role,task,feedback){
   if(!sample&&!api.key)throw new Error('The agents cannot think yet: open this app from claude.ai, or save a Claude API key in the New company tab.');
@@ -221,7 +223,7 @@ async function askAI(role,task,feedback){
 // ---------- agency + brief ----------
 function renderAgency(){$('aname').value=S.agency;$('chair').value=S.chair;$('rate').value=S.rate;const c=S.client;$('cname').value=c.name;$('cwhat').value=c.what||'';$('caud').value=c.aud;$('cbud').value=c.bud;$('cbrief').value=c.brief;$('cprio').value=c.prio||'';document.querySelectorAll('#wants input').forEach(i=>i.checked=!!(c.want||{})[i.dataset.w]);
   $('astats').innerHTML=[['Agents',Object.keys(S.team).length],['Companies built',S.gallery.length],['Tasks this company',S.tasks.length],['Coins left',S.coins]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}
-$('savebrief').onclick=()=>{S.agency=$('aname').value.trim()||'Evergreen Community Agency';S.chair=$('chair').value.trim();S.rate=Math.max(0,+$('rate').value||0);const want={};document.querySelectorAll('#wants input').forEach(i=>want[i.dataset.w]=i.checked);S.client={name:$('cname').value.trim(),what:$('cwhat').value.trim(),aud:$('caud').value.trim(),bud:$('cbud').value.trim(),brief:$('cbrief').value.trim(),prio:$('cprio').value.trim(),want};addLog('brief',`Company brief saved: ${S.client.name||'(no name)'}`);save();$('bmsg').textContent='Saved. Go to Work and start the company.';renderAgency()};
+$('savebrief').onclick=()=>{S.agency=$('aname').value.trim()||'Evergreen Community Agency';S.chair=$('chair').value.trim();S.rate=Math.max(0,+$('rate').value||0);const want={};document.querySelectorAll('#wants input').forEach(i=>want[i.dataset.w]=i.checked);S.client={name:$('cname').value.trim(),what:$('cwhat').value.trim(),aud:$('caud').value.trim(),bud:$('cbud').value.trim(),brief:$('cbrief').value.trim(),prio:$('cprio').value.trim(),want};addLog('brief',`Company brief saved: ${S.client.name||'(no name)'}`);save();$('bmsg').textContent=S.client.name&&S.client.what?'Saved. Go to Work and start the company.':'Give a name and what it does.';renderAgency()};
 $('newclient').onclick=()=>{if(S.tasks.length||S.client.name){S.gallery.push(snapshot())}S.client={name:'',what:'',aud:'',bud:'',brief:'',prio:'',want:{logo:true,website:true,study:true,marketing:true}};S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;S.kick='';save();$('bmsg').textContent='Archived. Describe the new company.';renderAll()};
 function snapshot(){return {at:Date.now(),client:JSON.parse(JSON.stringify(S.client)),tasks:JSON.parse(JSON.stringify(S.tasks)),log:S.log.slice(),coins:S.coins,rate:S.rate,t0:S.t0,agency:S.agency,chair:S.chair,kick:S.kick}}
 // ---------- team ----------
@@ -289,7 +291,7 @@ $('mode').onchange=()=>{S.mode=$('mode').value;save()};$('maxr').onchange=()=>{S
 const newTask=(role,text)=>{const t={id:(S.tasks.at(-1)?.id||0)+1,role,text,status:'todo',rounds:0};S.tasks.push(t);return t};
 $('assign').onclick=()=>{const role=$('tto').value,text=$('ttext').value.trim();if(!role||!S.team[role]){$('amsg').textContent='Hire an agent first.';return}if(!text){$('amsg').textContent='Write the task.';return}
   const t=newTask(role,text);addLog('assign',`Board assigned #${t.id} to ${nm(role)}: ${text}`,t.id);$('ttext').value='';$('amsg').textContent='';run(t)};
-$('askceo').onclick=async()=>{if(!S.team.Director){$('amsg').textContent='Hire a Creative Director first.';return}if(!S.client.name||!S.client.what){$('amsg').textContent='Describe the company first (New company tab).';return}
+$('askceo').onclick=async()=>{if(!S.team.Director){$('amsg').textContent='Hire a Creative Director first.';return}if(!S.client.name||!S.client.what){$('amsg').textContent='Give the company a name and a domain first (New company tab).';return}
   const plan=[];for(const k of Object.keys(DELIV))if(S.client.want?.[k])for(const [role,text] of DELIV[k].tasks)if(S.team[role])plan.push({role,text,deliv:k});
   if(!plan.length){$('amsg').textContent='Choose what the company needs, and hire the team.';return}
   if(S.tasks.some(t=>t.planned)){$('amsg').textContent='This company is already in progress. Approve what is waiting, or use "New company" to start another one.';return}$('amsg').textContent='Kickoff meeting…';$('askceo').disabled=true;
