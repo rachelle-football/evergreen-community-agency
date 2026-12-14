@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Evergreen Community Agency</title>
-<meta name="claude:search" content="A school science-fair app: an advertising agency run entirely by AI agents. A visitor (the client) gives a brief; the Creative Director plans; the Art Director, Copywriter, Video Writer, Web Developer and Media Planner each deliver; the Director reviews and discusses with them, and the student board decides only when they disagree. A Campaign page assembles logo, slogan, ad script, landing page, media plan and the real cost in AI calls and time. Gallery keeps past campaigns; an experiment compares agency vs one agent. Clean navy and gold office look.">
+<meta name="claude:search" content="A school science-fair app: a new company (logo, website, business study, marketing plan) built in minutes by an agency run entirely by AI agents. A visitor (the client) gives a brief; the Creative Director plans; the Art Director, Copywriter, Video Writer, Web Developer and Media Planner each deliver; the Director reviews and discusses with them, and the student board decides only when they disagree. A Campaign page assembles logo, slogan, ad script, landing page, media plan and the real cost in AI calls and time. Gallery keeps past campaigns; an experiment compares agency vs one agent. Clean navy and gold office look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -50,6 +50,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 .stamp{display:inline-block;border:3px solid var(--ok);color:var(--ok);border-radius:8px;padding:2px 10px;font-family:"Space Grotesk";font-weight:700;transform:rotate(-4deg)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .notice{background:#fff3c4;color:#6b4e00;padding:10px 14px;border-radius:10px;margin:0 0 12px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}.chk input{width:22px;height:22px}
+.chat .m.op{border-color:#8fa3d9;background:light-dark(#f3f6ff,#1a2240)}
+.sw{display:inline-block;width:34px;height:34px;border-radius:8px;border:1px solid #ccd;margin-right:6px;vertical-align:middle}
 /* campaign sheet */
 .sheet{background:#fff;color:#141a2e;border:1px solid var(--line);border-radius:18px;padding:28px;max-width:860px;margin:0 auto}
 .sheet h2{font-size:26px}.sheet .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5b6480;font-weight:700;margin:18px 0 6px}
@@ -64,8 +67,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div><h1>Evergreen Community Agency</h1><p>An advertising agency for our school community, run by AI agents. The Director plans, the team works and argues, and the human board decides only when they disagree.</p></div>
- <nav aria-label="Views"><a href="#agency">Agency</a><a href="#team">Team</a><a href="#tasks">Work</a><a href="#campaign">Campaign</a><a href="#gallery">Gallery</a><a href="#board">Board log</a><a href="#experiment">Experiment</a></nav>
+ <div><h1>Evergreen Community Agency</h1><p>A new company is born here in minutes: logo, website, business study and marketing plan, made by a team of AI agents who give their opinions, argue, and come to the human board only when they disagree.</p></div>
+ <nav aria-label="Views"><a href="#agency">New company</a><a href="#team">Team</a><a href="#tasks">Work</a><a href="#campaign">Company kit</a><a href="#gallery">Gallery</a><a href="#board">Board log</a><a href="#experiment">Experiment</a></nav>
 </div></header>
 <main>
 <section class="view" id="v-agency">
@@ -84,17 +87,27 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
   </div>
   <div class="row" style="margin-top:12px"><button class="btn" id="savekey">Save key</button><button class="btn ghost" id="clearkey">Remove key</button><span class="note" id="kmsg"></span></div>
  </div>
- <div class="card"><h2>2 · The client brief</h2><p class="note">A visitor fills this in. Everything the agency makes starts from here.</p>
+ <div class="card"><h2>2 · The new company</h2><p class="note">A visitor describes the company they dream of. The agency builds it.</p>
   <div class="grid" style="margin-top:12px">
-   <div><label class="l" for="cname">Client (business, club or person)</label><input type="text" id="cname" maxlength="60" placeholder="e.g. Abou Georges Man2oushe, Hamra"></div>
-   <div><label class="l" for="caud">Who should the ad reach?</label><input type="text" id="caud" maxlength="80" placeholder="e.g. students and parents near the school"></div>
-   <div><label class="l" for="cbud">Ad budget the client can spend ($)</label><input type="number" id="cbud" min="0" step="10" placeholder="e.g. 200"></div>
+   <div><label class="l" for="cname">Company name</label><input type="text" id="cname" maxlength="60" placeholder="e.g. Cedar Kids"></div>
+   <div><label class="l" for="cwhat">What the company does (its specialty)</label><input type="text" id="cwhat" maxlength="120" placeholder="e.g. T-shirts and stickers about the Lebanese cedar"></div>
   </div>
-  <label class="l" for="cbrief" style="margin-top:12px">What do they sell, and what should the ad make people feel or do? (put every fact that must appear: dates, place, price)</label>
-  <textarea id="cbrief" maxlength="600" placeholder="e.g. School football tournament on Saturday 21 March at the Evergreen field, 9:00. Free entry. Sponsors: Abou Georges. We want families to come."></textarea>
+  <div class="grid" style="margin-top:12px">
+   <div><label class="l" for="caud">Customers</label><input type="text" id="caud" maxlength="80" placeholder="e.g. students and parents of Evergreen"></div>
+   <div><label class="l" for="cbud">Money the founder can spend to start ($)</label><input type="number" id="cbud" min="0" step="50" placeholder="e.g. 500"></div>
+  </div>
+  <label class="l" for="cbrief" style="margin-top:12px">More about it: the feel, the place, prices, anything that must appear</label>
+  <textarea id="cbrief" maxlength="600" placeholder="e.g. Sold at the school fair in March and online. Warm, Lebanese, a bit funny. Profits plant cedar trees."></textarea>
   <label class="l" for="cprio" style="margin-top:12px">Board priorities (what matters most if the team must choose)</label>
-  <input type="text" id="cprio" maxlength="200" placeholder="e.g. the students' photo matters more than the sponsor logo; keep it simple">
-  <div class="row" style="margin-top:12px"><button class="btn gold" id="savebrief">Save brief</button><button class="btn ghost" id="newclient">New client (archive this campaign)</button><span class="note" id="bmsg"></span></div>
+  <input type="text" id="cprio" maxlength="200" placeholder="e.g. simple and cheap beats fancy; the cedar must be in the logo">
+  <label class="l" style="margin-top:12px">What the company needs</label>
+  <div class="row" id="wants" style="gap:18px">
+   <label class="chk"><input type="checkbox" data-w="logo" checked> Logo &amp; brand identity</label>
+   <label class="chk"><input type="checkbox" data-w="website" checked> Website</label>
+   <label class="chk"><input type="checkbox" data-w="study" checked> Business study</label>
+   <label class="chk"><input type="checkbox" data-w="marketing" checked> Marketing plan</label>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn gold" id="savebrief">Save</button><button class="btn ghost" id="newclient">New company (archive this one)</button><span class="note" id="bmsg"></span></div>
  </div>
 </section>
 
@@ -114,18 +127,19 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </section>
 
 <section class="view" id="v-tasks">
- <div class="card"><h2>4 · Work</h2>
+ <div class="card"><h2>4 · Work</h2><div id="kickoff"></div>
   <div class="grid" style="margin-top:12px">
    <div><label class="l" for="tto">To</label><select id="tto"></select></div>
-   <div><label class="l" for="coins">Coins left for this campaign</label><p class="mono" id="coins" style="margin:8px 0 0;font-size:22px"></p></div>
+   <div><label class="l" for="coins">Coins left for this company</label><p class="mono" id="coins" style="margin:8px 0 0;font-size:22px"></p></div>
   </div>
   <label class="l" for="ttext" style="margin-top:12px">Task</label>
   <textarea id="ttext" maxlength="500" placeholder="e.g. Write the slogan and three lines for the landing page."></textarea>
   <div class="grid" style="margin-top:12px">
    <div><label class="l" for="mode">Team discussion</label><select id="mode"><option value="disagree">Team discusses; the board decides only when they disagree</option><option value="all">They discuss, then the board still approves everything</option><option value="off">No discussion: every result goes straight to the board</option></select></div>
    <div><label class="l" for="maxr">Max discussion rounds before it comes to the board</label><select id="maxr"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div>
+   <div><label class="l" for="opin">Team meeting</label><select id="opin"><option value="all">Every agent gives an opinion on each deliverable</option><option value="off">Only the Director reviews</option></select></div>
   </div>
-  <div class="row" style="margin-top:12px"><button class="btn gold" id="askceo">Run the campaign: Director plans, team works</button><button class="btn" id="assign">Assign this one task</button><span class="note" id="amsg"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn gold" id="askceo">Start the company: kickoff, then the team works</button><button class="btn" id="assign">Assign this one task</button><span class="note" id="amsg"></span></div>
  </div>
  <div class="tabs" role="group" aria-label="Filter"><button class="btn ghost" data-f="all" aria-pressed="true">All</button><button class="btn ghost" data-f="review">Needs the board</button><button class="btn ghost" data-f="done">Approved</button></div>
  <div id="tasks"></div>
@@ -137,24 +151,24 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </section>
 
 <section class="view" id="v-gallery">
- <div class="card"><h2>Past campaigns</h2><p class="note">Every client the agency served. Tap one to see its campaign sheet.</p><div class="gal" id="gal" style="margin-top:12px"></div></div>
+ <div class="card"><h2>Past companies</h2><p class="note">Every company the agency built. Tap one to see its kit.</p><div class="gal" id="gal" style="margin-top:12px"></div></div>
 </section>
 
 <section class="view" id="v-board">
  <div class="card"><h2>Board log</h2><p class="note">Every decision, with the reason. This is the data of the project.</p>
   <div class="stats" style="margin:14px 0" id="bstats"></div>
   <ol class="log" id="log"></ol>
-  <div class="row" style="margin-top:12px"><button class="btn" id="copylog">Copy log as CSV</button><button class="btn ghost" id="reset">Reset this campaign</button><span class="note" id="lmsg"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="copylog">Copy log as CSV</button><button class="btn ghost" id="reset">Reset this company</button><span class="note" id="lmsg"></span></div>
  </div>
 </section>
 
 <section class="view" id="v-experiment">
  <div class="card"><h2>Experiment: does a team with a human board matter?</h2>
-  <p>Same brief, three ways. Measure time, coins, and quality (score each result 1 to 5, ideally by a teacher who does not know which is which).</p>
+  <p>Same company, three ways. Measure time, coins, and quality (score each result 1 to 5, ideally by a teacher who does not know which is which).</p>
   <div class="grid" style="margin-top:12px">
    <div class="card" style="margin:0"><h3>A · One agent alone</h3><p>No roles, no board. One AI gets the whole brief in one call.</p><button class="btn ghost" id="runA">Run A</button></div>
    <div class="card" style="margin:0"><h3>B · Agency, AI board</h3><p>The Director plans, agents work, the Director approves everything itself.</p><button class="btn ghost" id="runB">Run B</button></div>
-   <div class="card" style="margin:0"><h3>C · Agency, team + human board</h3><p>Same, but the team discusses in Work and you decide when they disagree. Record its totals here.</p><button class="btn ghost" id="recC">Record C from this campaign</button></div>
+   <div class="card" style="margin:0"><h3>C · Agency, team + human board</h3><p>Same, but the team discusses in Work and you decide when they disagree. Record its totals here.</p><button class="btn ghost" id="recC">Record C from this company</button></div>
   </div>
   <div class="scroll" style="margin-top:16px"><table><thead><tr><th>Run</th><th>AI calls</th><th>Seconds</th><th>Words</th><th>Redos</th><th>Quality (1–5)</th></tr></thead><tbody id="exp"></tbody></table></div>
   <div id="expout"></div>
@@ -165,17 +179,21 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script>
 {
-const $=id=>document.getElementById(id),KEY='eca-v1',COINS=40;
+const $=id=>document.getElementById(id),KEY='eca-v2',COINS=80;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ROLES={
- Director:{title:'Creative Director',job:'You are the Creative Director of the agency. You turn the client brief into clear tasks, one per agent, each in one or two sentences, and you review the work of the team against the brief. You never do the creative work yourself. You never invent facts about the client.'},
- Art:{title:'Art Director',job:'You are the Art Director. You design the logo and the visual identity. Answer with two sentences on the idea and the colours, then ONE complete SVG logo (viewBox 0 0 600 400, no external images, no scripts, no raster). Keep any text in the SVG short and readable.'},
- Copy:{title:'Copywriter',job:'You are the Copywriter. You write the slogan and the words of the campaign for a school community: short, clear, warm, English (Arabic words only if the brief asks). Start with one line "SLOGAN: ..." then a headline and three short lines for the landing page. Never invent prices, names or facts you were not given.'},
- Video:{title:'Video Writer',job:'You are the Video Writer. You write a 20-second ad script, shot by shot (5 to 6 shots): what we see, what we hear, the on-screen text, and the last frame with the slogan. Only people from the brief appear; no celebrities. Simple enough for students to film with a phone.'},
- Web:{title:'Web Developer',job:'You are the Web Developer. You build one simple landing page: complete HTML with inline CSS only (no JavaScript, no external links, no external images, no forms). Mobile friendly, one screen: client name, slogan, three lines, one call to action. Answer with one sentence, then the full HTML in a code block.'},
- Media:{title:'Media Planner',job:'You are the Media Planner. You plan where and when the ad runs for this audience (school WhatsApp groups, Instagram, posters near the school, the school fair) with dates, and you split the client ad budget across them. End with one line exactly "BUDGET: $<number> for ads". No fake statistics; say what is an estimate.'}};
+ Director:{title:'Creative Director',job:'You are the Creative Director of the agency. You run the kickoff, you review every deliverable against the founder\'s brief and the board priorities, and you weigh your team\'s opinions. You never do the creative work yourself. You never invent facts about the company.'},
+ Strategist:{title:'Business Strategist',job:'You are the Business Strategist. You write the business study of a new company: who the customers are, 3 likely competitors (say clearly which facts are estimates), a start-up cost table, suggested prices, monthly costs, a simple break-even (how many sales per month to cover costs), and 3 risks with one fix each. Numbers in $, realistic for Lebanon. End with exactly one line "COST: $<number>" = what a consultant would charge for this study.'},
+ Art:{title:'Art Director',job:'You are the Art Director. You design the logo and the visual identity. First a short study: 3 shape ideas you considered (one line each), the one you chose and why, then the colour palette as one line "COLORS: #hex, #hex, #hex" with the meaning of each colour. Then ONE complete SVG logo (viewBox 0 0 600 400, no external images, no scripts, no raster), company name readable inside it. End with exactly one line "COST: $<number>" = what a designer would charge for this logo.'},
+ Copy:{title:'Copywriter',job:'You are the Copywriter. You write the words of the brand for a school community: start with one line "SLOGAN: ...", then a headline and three short lines for the website, then a 20-second ad script in 5 shots. Warm, clear, English (Arabic words only if the brief asks). Never invent prices, names or facts you were not given. End with exactly one line "COST: $<number>" = what a copywriter would charge.'},
+ Web:{title:'Web Developer',job:'You are the Web Developer. First a short study: the pages the company needs (one line each), and a one-line cost estimate for domain and hosting per year. Then build the home page: complete HTML with inline CSS only (no JavaScript, no external links, no external images, no forms), mobile friendly, one screen: company name, slogan, three lines, prices if given, one call to action. Answer with the study, then the full HTML in a code block. End with exactly one line "COST: $<number>" = what a developer would charge for this site.'},
+ Marketing:{title:'Marketing Planner',job:'You are the Marketing Planner. You plan how the company reaches its customers: the 3 best channels for this audience (school WhatsApp groups, Instagram, posters, the school fair, word of mouth), a 4-week launch calendar with dates, the message for each channel, and the ad budget split. No fake statistics; say what is an estimate. End with one line "BUDGET: $<number> for ads" and one line "COST: $<number>" = what a marketer would charge for this plan.'}};
+const DELIV={logo:{title:'Logo & brand identity',tasks:[['Art','Design the logo and visual identity of the company, with the shape and colour study.'],['Copy','Write the slogan, the website lines and the 20-second ad script.']]},
+ website:{title:'Website',tasks:[['Web','Plan the pages and build the home page of the company website.']]},
+ study:{title:'Business study',tasks:[['Strategist','Write the business study: customers, competitors, start-up costs, prices, monthly costs, break-even, risks.']]},
+ marketing:{title:'Marketing plan',tasks:[['Marketing','Write the marketing plan: channels, 4-week launch calendar, messages, ad budget.']]}};
 const ORDER=Object.keys(ROLES);
-const blank=()=>({agency:'Evergreen Community Agency',chair:'',rate:10,client:{name:'',aud:'',bud:'',brief:'',prio:''},team:{},tasks:[],log:[],coins:COINS,exp:[],mode:'disagree',maxr:2,gallery:[],t0:0});
+const blank=()=>({agency:'Evergreen Community Agency',chair:'',rate:10,client:{name:'',what:'',aud:'',bud:'',brief:'',prio:'',want:{logo:true,website:true,study:true,marketing:true}},team:{},kick:'',tasks:[],log:[],coins:COINS,exp:[],mode:'disagree',maxr:2,opin:'all',gallery:[],t0:0});
 let S=blank();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let sample=null,KEY2='eca-key',api={key:'',model:'claude-haiku-5-5'};try{api={...api,...JSON.parse(localStorage.getItem(KEY2)||'{}')}}catch(e){}
@@ -190,22 +208,22 @@ async function viaApi(msg){const r=await fetch('https://api.anthropic.com/v1/mes
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error('API: '+(j.error?.message||r.status));return {text:(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('')}}
 const words=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
 const nm=r=>S.team[r]?.name||ROLES[r]?.title||r;
-const briefText=()=>{const c=S.client;return `Client: ${c.name||'(no name)'}. Audience: ${c.aud||'(not given)'}. Ad budget: ${c.bud?'$'+c.bud:'(not given)'}.\nBrief: ${c.brief||'(none)'}${c.prio?'\nBoard priorities: '+c.prio:''}`};
+const briefText=()=>{const c=S.client;return `New company: ${c.name||'(no name yet)'}. What it does: ${c.what||'(not given)'}. Customers: ${c.aud||'(not given)'}. Money to start: ${c.bud?'$'+c.bud:'(not given)'}.\nMore: ${c.brief||'(none)'}${c.prio?'\nBoard priorities: '+c.prio:''}\nThe company needs: ${Object.keys(DELIV).filter(k=>c.want?.[k]).map(k=>DELIV[k].title).join(', ')||'(nothing chosen)'}.`};
 function addLog(kind,text,task){S.log.push({t:Date.now(),kind,text,task});save()}
 async function askAI(role,task,feedback){
   if(!sample&&!api.key)throw new Error('The agents cannot think yet: open this app from claude.ai, or save a Claude API key in the Agency tab.');
   if(S.coins<=0)throw new Error('No coins left for this campaign. The board must add budget (Reset this campaign).');
-  const e=S.team[role];const sys=`Agency: ${S.agency}. ${briefText()}\nYou are ${e?e.name:ROLES[role].title}, ${ROLES[role].title} of this agency. Job description: ${e?e.job:ROLES[role].job}\nRules: answer in under 250 words unless the job needs a full HTML or SVG. Be specific to this client. Do not invent facts.`;
+  const e=S.team[role];const sys=`Agency: ${S.agency}. ${briefText()}${S.kick?'\nDirector\'s kickoff: '+S.kick.slice(0,800):''}\nYou are ${e?e.name:ROLES[role].title}, ${ROLES[role].title} of this agency. Job description: ${e?e.job:ROLES[role].job}\nRules: answer in under 350 words unless the job needs a full HTML or SVG. Be specific to this company. Do not invent facts; mark estimates as estimates.`;
   const msg=feedback&&feedback.raw?`${sys}\n\n${feedback.raw}`:feedback?`${sys}\n\nTask: ${task}\n\nThe board sent your previous work back with this note: "${feedback}". Redo the task taking the note into account.`:`${sys}\n\nTask: ${task}`;
   S.coins--;save();renderCoins();if(!S.t0){S.t0=Date.now();save()}
   const r=sample?await sample(msg,{modelTier:'default'}):await viaApi(msg);return r.text;
 }
 // ---------- agency + brief ----------
-function renderAgency(){$('aname').value=S.agency;$('chair').value=S.chair;$('rate').value=S.rate;const c=S.client;$('cname').value=c.name;$('caud').value=c.aud;$('cbud').value=c.bud;$('cbrief').value=c.brief;$('cprio').value=c.prio||'';
-  $('astats').innerHTML=[['Agents',Object.keys(S.team).length],['Campaigns served',S.gallery.length],['Tasks this campaign',S.tasks.length],['Coins left',S.coins]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}
-$('savebrief').onclick=()=>{S.agency=$('aname').value.trim()||'Evergreen Community Agency';S.chair=$('chair').value.trim();S.rate=Math.max(0,+$('rate').value||0);S.client={name:$('cname').value.trim(),aud:$('caud').value.trim(),bud:$('cbud').value.trim(),brief:$('cbrief').value.trim(),prio:$('cprio').value.trim()};addLog('brief',`Brief saved for ${S.client.name||'(no name)'}`);save();$('bmsg').textContent='Saved. Go to Work and run the campaign.';renderAgency()};
-$('newclient').onclick=()=>{if(S.tasks.length||S.client.name){S.gallery.push(snapshot())}S.client={name:'',aud:'',bud:'',brief:'',prio:''};S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;save();$('bmsg').textContent='Archived. Fill in the new brief.';renderAll()};
-function snapshot(){return {at:Date.now(),client:{...S.client},tasks:JSON.parse(JSON.stringify(S.tasks)),log:S.log.slice(),coins:S.coins,rate:S.rate,t0:S.t0,agency:S.agency,chair:S.chair}}
+function renderAgency(){$('aname').value=S.agency;$('chair').value=S.chair;$('rate').value=S.rate;const c=S.client;$('cname').value=c.name;$('cwhat').value=c.what||'';$('caud').value=c.aud;$('cbud').value=c.bud;$('cbrief').value=c.brief;$('cprio').value=c.prio||'';document.querySelectorAll('#wants input').forEach(i=>i.checked=!!(c.want||{})[i.dataset.w]);
+  $('astats').innerHTML=[['Agents',Object.keys(S.team).length],['Companies built',S.gallery.length],['Tasks this company',S.tasks.length],['Coins left',S.coins]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}
+$('savebrief').onclick=()=>{S.agency=$('aname').value.trim()||'Evergreen Community Agency';S.chair=$('chair').value.trim();S.rate=Math.max(0,+$('rate').value||0);const want={};document.querySelectorAll('#wants input').forEach(i=>want[i.dataset.w]=i.checked);S.client={name:$('cname').value.trim(),what:$('cwhat').value.trim(),aud:$('caud').value.trim(),bud:$('cbud').value.trim(),brief:$('cbrief').value.trim(),prio:$('cprio').value.trim(),want};addLog('brief',`Company brief saved: ${S.client.name||'(no name)'}`);save();$('bmsg').textContent='Saved. Go to Work and start the company.';renderAgency()};
+$('newclient').onclick=()=>{if(S.tasks.length||S.client.name){S.gallery.push(snapshot())}S.client={name:'',what:'',aud:'',bud:'',brief:'',prio:'',want:{logo:true,website:true,study:true,marketing:true}};S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;S.kick='';save();$('bmsg').textContent='Archived. Describe the new company.';renderAll()};
+function snapshot(){return {at:Date.now(),client:JSON.parse(JSON.stringify(S.client)),tasks:JSON.parse(JSON.stringify(S.tasks)),log:S.log.slice(),coins:S.coins,rate:S.rate,t0:S.t0,agency:S.agency,chair:S.chair,kick:S.kick}}
 // ---------- team ----------
 function renderTeam(){const chair=`<div class="badge board"><div class="av">★</div><div><b>${esc(S.chair||'You')}</b><small>Board of directors (human)</small></div></div>`;
   const d=S.team.Director?`<div class="badge"><div class="av">AI</div><div><b>${esc(S.team.Director.name)}</b><small>Creative Director</small></div></div>`:'<p class="note">No Creative Director yet.</p>';
@@ -216,7 +234,7 @@ function renderTeam(){const chair=`<div class="badge board"><div class="av">★<
   fillJob()}
 function fillJob(){const r=$('erole').value,e=S.team[r];$('ename').value=e?e.name:'';$('ejob').value=e?e.job:ROLES[r].job}
 $('erole').onchange=fillJob;
-const DEF={Director:'Maya',Art:'Nour',Copy:'Sami',Video:'Lina',Web:'Omar',Media:'Rami'};
+const DEF={Director:'Maya',Strategist:'Lina',Art:'Nour',Copy:'Sami',Web:'Omar',Marketing:'Rami'};
 $('hire').onclick=()=>{const r=$('erole').value,n=$('ename').value.trim()||DEF[r],j=$('ejob').value.trim()||ROLES[r].job;const was=!!S.team[r];S.team[r]={name:n,job:j};addLog(was?'edit':'hire',`${was?'Updated':'Hired'} ${n} as ${ROLES[r].title}`);save();$('tmsg').textContent=`${n} is now the ${ROLES[r].title}.`;renderTeam();renderAgency()};
 $('hireall').onclick=()=>{let n=0;for(const r of ORDER)if(!S.team[r]){S.team[r]={name:DEF[r],job:ROLES[r].job};n++}addLog('hire',`Hired the whole team (${n} new)`);save();$('tmsg').textContent='Team complete.';renderTeam();renderAgency()};
 $('fire').onclick=()=>{const r=$('erole').value;if(!S.team[r])return;addLog('fire',`Removed ${S.team[r].name} (${ROLES[r].title})`);delete S.team[r];save();renderTeam();renderAgency()};
@@ -226,12 +244,12 @@ const renderCoins=()=>$('coins').textContent=S.coins+' coins';
 const svgOf=t=>t.role==='Art'?(t.out||'').match(/<svg[\s\S]*?<\/svg>/i)?.[0]:null;
 const verBody=(role,out)=>{const svg=role==='Art'?(out||'').match(/<svg[\s\S]*?<\/svg>/i)?.[0]:null;return `<div class="out" style="max-height:220px">${esc(svg?out.replace(svg,'[SVG below]'):out)}</div>`+(svg&&window.DOMPurify?`<div class="svgbox">${DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']})}</div>`:'')};
 const htmlOf=t=>{if(t.role!=='Web')return null;const m=(t.out||'').match(/```(?:html)?\s*([\s\S]*?)```/i);const h=m?m[1]:(t.out||'').match(/<!doctype[\s\S]*|<html[\s\S]*/i)?.[0];return h&&/<(html|body|div|h1|p)/i.test(h)?h.trim():null};
-function renderTasks(){renderCoins();$('mode').value=S.mode;$('maxr').value=String(S.maxr);
+function renderTasks(){renderCoins();$('mode').value=S.mode;$('maxr').value=String(S.maxr);$('opin').value=S.opin||'all';$('kickoff').innerHTML=S.kick?`<div class="chat" style="margin:0 0 12px"><div class="m ceo"><b>${esc(nm('Director'))} · kickoff</b>${esc(S.kick)}</div></div>`:'';
   const list=S.tasks.filter(t=>filter==='all'||(filter==='review'?(t.status==='review'||t.status==='escalate'):t.status===filter)).slice().reverse();
-  $('tasks').innerHTML=list.map(t=>{const st={todo:'To do',doing:'Working…',ceo:'Director reviewing…',review:'Waiting for the board',escalate:'Disagreement · needs the board',done:'Approved'}[t.status]||t.status;
+  $('tasks').innerHTML=list.map(t=>{const st={todo:'To do',doing:'Working…',meet:'Team meeting…',ceo:'Director reviewing…',review:'Waiting for the board',escalate:'Disagreement · needs the board',done:'Approved'}[t.status]||t.status;
     let body='';if(t.out){const svg=svgOf(t);
       body=`<div class="out">${esc(svg?t.out.replace(svg,'[SVG below]'):t.out)}</div>`+(svg&&window.DOMPurify?`<div class="svgbox">${DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']})}</div>`:'')}
-    const chat=(t.chat||[]).length?`<div class="chat">${t.chat.map(m=>`<div class="m ${m.who==='Director'?'ceo':''} ${m.dis?'dis':''}"><b>${esc(m.name)}${m.round?' · round '+m.round:''}</b>${esc(m.text)}</div>`).join('')}</div>`:'';
+    const chat=(t.chat||[]).length?`<div class="chat">${t.chat.map(m=>`<div class="m ${m.who==='Director'?'ceo':''} ${m.dis?'dis':''} ${m.op?'op':''}"><b>${esc(m.name)}${m.op?' · opinion':''}${m.round?' · round '+m.round:''}</b>${esc(m.text)}</div>`).join('')}</div>`:'';
     const two=t.status==='escalate'&&t.alt?`<div class="grid" style="margin-top:10px"><div class="task" style="margin:0;border-color:var(--gold)"><b>Version A · the Director's way</b><p class="note">${esc(t.alt.ra)}</p>${verBody(t.role,t.alt.a)}<div class="row" style="margin-top:8px"><button class="btn gold" data-pick="A" data-id="${t.id}">Choose A</button></div></div><div class="task" style="margin:0;border-color:var(--bad)"><b>Version B · ${esc(nm(t.role))}'s way</b><p class="note">${esc(t.alt.rb)}</p>${verBody(t.role,t.alt.b)}<div class="row" style="margin-top:8px"><button class="btn gold" data-pick="B" data-id="${t.id}">Choose B</button></div></div></div><div class="row" style="margin-top:8px"><input type="text" maxlength="200" placeholder="Why? (the board's reason)" data-note="${t.id}" style="flex:1;min-width:200px"><button class="btn red" data-redo="${t.id}">Send both back</button></div>`:'';
     if(two)body='';
     const act=two?two:(t.status==='review'||t.status==='escalate')?`<div class="row" style="margin-top:10px"><input type="text" maxlength="200" placeholder="${t.status==='escalate'?'Board decision (why?)':'Board note (why?)'}" data-note="${t.id}" style="flex:1;min-width:200px"><button class="btn" data-ok="${t.id}">Approve</button><button class="btn red" data-redo="${t.id}">Send back</button></div>`:t.status==='done'?`<p style="margin:10px 0 0"><span class="stamp">${t.by==='team'?'TEAM AGREED':'APPROVED'}</span> <span class="note" style="display:inline">${esc(t.note||'')}</span></p>`:'';
@@ -240,9 +258,15 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filter=b.dat
 async function run(t,feedback){t.status='doing';t.out='';t.rounds=(t.rounds||0)+1;t.start=Date.now();t.chat=t.chat||[];t.calls=t.calls||0;save();renderTasks();let txt='';
   try{txt=await askAI(t.role,t.text,feedback);t.calls++;t.out=txt;addLog('result',`${nm(t.role)} delivered #${t.id} (${words(txt)} words)`,t.id);
     const discuss=S.mode!=='off'&&S.team.Director&&t.role!=='Director';
+    let ops='';
+    if(discuss&&S.opin!=='off'&&!feedback){t.status='meet';save();renderTasks();
+      for(const r of ORDER.filter(r=>r!=='Director'&&r!==t.role&&S.team[r])){
+        try{const o=await askAI(r,t.text,{raw:`Team meeting. Your colleague ${nm(t.role)} (${ROLES[t.role].title}) delivered this for "${t.text}":\n\n${txt.slice(0,2500)}\n\nAs the ${ROLES[r].title}, give your honest opinion in at most 40 words: what is good for this company, and the one thing you would change from your own expertise.`});t.calls++;
+          t.chat.push({who:r,name:nm(r),op:true,text:o.trim().slice(0,400)});ops+=`\n- ${nm(r)} (${ROLES[r].title}): ${o.trim().slice(0,300)}`;addLog('opinion',`${nm(r)} on #${t.id}: ${o.trim().slice(0,120)}`,t.id);save();renderTasks()}
+        catch(e){addLog('error',`#${t.id}: ${e.message||e}`,t.id);break}}}
     if(discuss){let agreed=false,disagreed=false;
       for(let r=1;r<=S.maxr;r++){t.status='ceo';save();renderTasks();
-        const j=await askAI('Director',t.text,{raw:`Your ${ROLES[t.role].title} ${nm(t.role)} delivered this for the task "${t.text}":\n\n${txt.slice(0,3500)}\n\nReview it as the Creative Director. First check that every fact the brief requires (dates, times, place, names, prices, sponsors) is present and correct in the work; then check it fits the audience and the board priorities. Answer EXACTLY one line: "OK" if it is good enough to show the client, or "CHANGE: <one clear sentence of what must change>".`});t.calls++;
+        const j=await askAI('Director',t.text,{raw:`Your ${ROLES[t.role].title} ${nm(t.role)} delivered this for the task "${t.text}":\n\n${txt.slice(0,3500)}${ops?'\n\nYour team\'s opinions:'+ops:''}\n\nReview it as the Creative Director, weighing the team\'s opinions. First check that every fact the brief requires (dates, times, place, names, prices, sponsors) is present and correct in the work; then check it fits the audience and the board priorities. Answer EXACTLY one line: "OK" if it is good enough to show the client, or "CHANGE: <one clear sentence of what must change>".`});t.calls++;
         const ok=/^\s*OK\b/i.test(j),note=j.replace(/^\s*CHANGE:?\s*/i,'').trim().slice(0,300);
         t.chat.push({who:'Director',name:nm('Director'),round:r,text:ok?'OK, good enough for the client.':'Change: '+note});addLog(ok?'dir-ok':'dir-change',`Director on #${t.id} (round ${r}): ${ok?'OK':note}`,t.id);
         if(ok){agreed=true;break}
@@ -261,17 +285,17 @@ async function run(t,feedback){t.status='doing';t.out='';t.rounds=(t.rounds||0)+
     else{t.secs=Math.round((Date.now()-t.start)/1000);t.status='review'}}
   catch(e){addLog('error',`#${t.id}: ${e.message||e}`,t.id);if(txt){t.out=txt;t.status='review';t.secs=Math.round((Date.now()-t.start)/1000);t.chat.push({who:'system',name:'Agency',text:'Discussion stopped ('+(e.message||e)+'). The board decides.'})}else{t.status='todo';t.out='Error: '+(e.message||e)}}
   save();renderTasks();renderAgency();if(location.hash==='#campaign')renderSheet()}
-$('mode').onchange=()=>{S.mode=$('mode').value;save()};$('maxr').onchange=()=>{S.maxr=+$('maxr').value;save()};
+$('mode').onchange=()=>{S.mode=$('mode').value;save()};$('maxr').onchange=()=>{S.maxr=+$('maxr').value;save()};$('opin').onchange=()=>{S.opin=$('opin').value;save()};
 const newTask=(role,text)=>{const t={id:(S.tasks.at(-1)?.id||0)+1,role,text,status:'todo',rounds:0};S.tasks.push(t);return t};
 $('assign').onclick=()=>{const role=$('tto').value,text=$('ttext').value.trim();if(!role||!S.team[role]){$('amsg').textContent='Hire an agent first.';return}if(!text){$('amsg').textContent='Write the task.';return}
   const t=newTask(role,text);addLog('assign',`Board assigned #${t.id} to ${nm(role)}: ${text}`,t.id);$('ttext').value='';$('amsg').textContent='';run(t)};
-$('askceo').onclick=async()=>{if(!S.team.Director){$('amsg').textContent='Hire a Creative Director first.';return}if(!S.client.brief){$('amsg').textContent='Save the client brief first (Agency tab).';return}
-  const staff=ORDER.filter(r=>r!=='Director'&&S.team[r]);if(!staff.length){$('amsg').textContent='Hire the team first.';return}
-  if(S.tasks.some(t=>t.planned)){$('amsg').textContent='This campaign is already planned. Approve what is waiting, or use "New client" (Agency tab) to start another one.';return}$('amsg').textContent='The Director is planning…';$('askceo').disabled=true;
-  try{const txt=await askAI('Director',`Plan this client brief into tasks. Available agents and their role codes: ${staff.map(r=>r+' ('+ROLES[r].title+')').join(', ')}. Answer ONLY as lines in this exact form: CODE: task text. One line per agent, every agent gets exactly one task, codes only from the list.`);
-    let n=0;for(const ln of txt.split('\n')){const m=ln.match(/^\s*[-*\d.]*\s*([A-Za-z]+)\s*:\s*(.+)$/);if(m&&S.team[m[1]]&&m[1]!=='Director'&&!S.tasks.some(t=>t.role===m[1]&&t.planned)){const t=newTask(m[1],m[2].trim());t.planned=true;n++}}
-    addLog('plan',`Director planned ${n} tasks from the brief`);save();renderTasks();$('amsg').textContent=`Director planned ${n} tasks. The team is working…`;
-    for(const t of S.tasks.filter(t=>t.status==='todo'&&!t.out))await run(t);$('amsg').textContent='Campaign done. See the Campaign tab.'}catch(e){$('amsg').textContent=e.message||String(e)}
+$('askceo').onclick=async()=>{if(!S.team.Director){$('amsg').textContent='Hire a Creative Director first.';return}if(!S.client.name||!S.client.what){$('amsg').textContent='Describe the company first (New company tab).';return}
+  const plan=[];for(const k of Object.keys(DELIV))if(S.client.want?.[k])for(const [role,text] of DELIV[k].tasks)if(S.team[role])plan.push({role,text,deliv:k});
+  if(!plan.length){$('amsg').textContent='Choose what the company needs, and hire the team.';return}
+  if(S.tasks.some(t=>t.planned)){$('amsg').textContent='This company is already in progress. Approve what is waiting, or use "New company" to start another one.';return}$('amsg').textContent='Kickoff meeting…';$('askceo').disabled=true;
+  try{S.kick=(await askAI('Director',`Run the kickoff meeting in under 120 words: say in your own words what this company is, who it is for, what will make it work, and one sentence of direction to each of: ${plan.map(p=>nm(p.role)+' ('+ROLES[p.role].title+')').join(', ')}.`)).trim();addLog('kickoff',`Kickoff: ${S.kick.slice(0,140)}`);
+    for(const p of plan){const t=newTask(p.role,p.text);t.planned=true;t.deliv=p.deliv}addLog('plan',`${plan.length} tasks started for ${Object.keys(DELIV).filter(k=>S.client.want?.[k]).map(k=>DELIV[k].title).join(', ')}`);save();renderTasks();$('amsg').textContent=`${plan.length} tasks. The team is working…`;
+    for(const t of S.tasks.filter(t=>t.status==='todo'&&!t.out))await run(t);$('amsg').textContent='Done. See the Company kit tab.'}catch(e){$('amsg').textContent=e.message||String(e)}
   $('askceo').disabled=false};
 $('tasks').onclick=e=>{const pk=e.target.closest('[data-pick]');if(pk){const id=+pk.dataset.id,t=S.tasks.find(x=>x.id===id),v=pk.dataset.pick,note=($('tasks').querySelector(`[data-note="${id}"]`)||{}).value?.trim()||'';
     t.out=v==='A'?t.alt.a:t.alt.b;t.status='done';t.by='board';t.pick=v;t.note=`Board chose ${v} (${v==='A'?"the Director's way":nm(t.role)+"'s way"})${note?': '+note:''}`;addLog('decision',`Board chose version ${v} over ${v==='A'?'B':'A'} for #${id}${note?': '+note:''}`,id);save();renderTasks();renderAgency();return}
@@ -280,47 +304,55 @@ $('tasks').onclick=e=>{const pk=e.target.closest('[data-pick]');if(pk){const id=
   else{if(!note){const i=$('tasks').querySelector(`[data-note="${id}"]`);if(i){i.placeholder='A note is required to send work back';i.focus()}return}t.fb=note;t.alt=null;addLog('redo',`Board sent back #${id}: ${note}`,id);run(t,note)}};
 // ---------- campaign sheet ----------
 const latest=(tasks,role)=>tasks.filter(t=>t.role===role&&t.out&&!String(t.out).startsWith('Error')).sort((a,b)=>(b.status==='done')-(a.status==='done')||b.id-a.id)[0];
-function sheetHTML(snap){const c=snap.client,T=snap.tasks,art=latest(T,'Art'),copy=latest(T,'Copy'),vid=latest(T,'Video'),web=latest(T,'Web'),med=latest(T,'Media');
-  if(!c.name&&!T.length)return '<p class="note">No campaign yet. Save a brief and run the campaign in Work.</p>';
+const line=(t,re)=>t?((t.out.match(re)||[])[1]||'').trim():'';
+const costOf=t=>t?+((t.out.match(/COST:\s*\$?\s*([\d,]+)/i)||[])[1]||'').replace(/,/g,'')||0:0;
+function sheetHTML(snap){const c=snap.client,T=snap.tasks,art=latest(T,'Art'),copy=latest(T,'Copy'),web=latest(T,'Web'),strat=latest(T,'Strategist'),mk=latest(T,'Marketing');
+  if(!c.name&&!T.length)return '<p class="note">No company yet. Describe one in the New company tab and start it in Work.</p>';
   const svg=art?svgOf(art):null,html=web?htmlOf(web):null;
-  const slogan=copy?((copy.out.match(/SLOGAN:\s*(.+)/i)||[])[1]||'').replace(/^["“]|["”]$/g,'').trim():'';
-  const budget=med?+((med.out.match(/BUDGET:\s*\$?\s*([\d,]+)/i)||[])[1]||'').replace(/,/g,''):NaN;
+  const slogan=line(copy,/SLOGAN:\s*(.+)/i).replace(/^["“]|["”]$/g,'');
+  const colors=(line(art,/COLORS?:\s*(.+)/i).match(/#[0-9a-f]{3,6}/gi)||[]).slice(0,6);
+  const adbud=+(((mk?mk.out:'').match(/BUDGET:\s*\$?\s*([\d,]+)/i)||[])[1]||'').replace(/,/g,'')||0;
   const calls=COINS-snap.coins,mins=snap.t0?Math.max(1,Math.round((Math.max(...T.map(t=>(t.start||0)+(t.secs||0)*1000),snap.t0)-snap.t0)/60000)):0;
-  const dis=snap.log.filter(l=>l.kind==='escalate').length,decs=snap.log.filter(l=>l.kind==='decision'),agreed=snap.log.filter(l=>l.kind==='team-approve').length,pending=T.filter(t=>t.status!=='done').length;
-  const fee=calls*(snap.rate||0),ads=isNaN(budget)?(+c.bud||0):budget;
-  const box=(t,label)=>t?`<div class="box">${esc(svgOf(t)?t.out.replace(svgOf(t),'').trim():t.out)}</div>`:`<p class="note">${label} not delivered yet.</p>`;
-  return `<p class="k">Campaign for</p><h2>${esc(c.name||'(client)')}</h2><p style="margin:0;color:#5b6480">${esc(c.brief||'')}</p>
+  const dis=snap.log.filter(l=>l.kind==='escalate').length,decs=snap.log.filter(l=>l.kind==='decision'),agreed=snap.log.filter(l=>l.kind==='team-approve').length,ops=snap.log.filter(l=>l.kind==='opinion').length,pending=T.filter(t=>t.status!=='done').length;
+  const fee=calls*(snap.rate||0);
+  const quote=[['Logo & brand (design)',costOf(art)],['Slogan, texts, ad script',costOf(copy)],['Website',costOf(web)],['Business study',costOf(strat)],['Marketing plan',costOf(mk)]].filter(q=>q[1]>0);const qsum=quote.reduce((a,q)=>a+q[1],0);
+  const clean=t=>{let o=t.out;const sv=svgOf(t);if(sv)o=o.replace(sv,'');o=o.replace(/```(?:html)?[\s\S]*?```/gi,'[home page shown above]');return o.trim()};
+  const box=(t,label)=>t?`<div class="box">${esc(clean(t))}</div>`:`<p class="note">${label} not delivered yet.</p>`;
+  return `<p class="k">Company kit</p><h2>${esc(c.name||'(company)')}</h2><p style="margin:0;color:#5b6480">${esc(c.what||'')}${c.aud?' · for '+esc(c.aud):''}</p>
+  ${snap.kick?`<p class="k">Kickoff by ${esc(nm('Director'))}</p><div class="box">${esc(snap.kick)}</div>`:''}
   ${pending?`<p class="notice">${pending} task(s) still in progress or waiting for the board.</p>`:''}
-  <div class="grid" style="margin-top:8px"><div><p class="k">Logo · ${esc(nm('Art'))}</p>${svg&&window.DOMPurify?`<div class="logo">${DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']})}</div>`:'<p class="note">Logo not delivered yet.</p>'}</div>
+  <div class="grid" style="margin-top:8px"><div><p class="k">Logo · ${esc(nm('Art'))}</p>${svg&&window.DOMPurify?`<div class="logo">${DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']})}</div>`:'<p class="note">Logo not delivered yet.</p>'}${colors.length?`<p style="margin:10px 0 0">${colors.map(h=>`<span class="sw" style="background:${esc(h)}"></span>`).join('')}<span class="note" style="display:inline">${esc(colors.join(' '))}</span></p>`:''}</div>
   <div><p class="k">Slogan · ${esc(nm('Copy'))}</p><p class="slogan">${esc(slogan||'—')}</p>${box(copy,'Copy')}</div></div>
-  <p class="k">20-second ad · ${esc(nm('Video'))}</p>${box(vid,'Script')}
-  <p class="k">Landing page · ${esc(nm('Web'))}</p>${html?`<iframe sandbox="" title="Landing page" srcdoc="${esc(html)}"></iframe>`:box(web,'Page')}
-  <p class="k">Media plan · ${esc(nm('Media'))}</p>${box(med,'Media plan')}
-  <p class="k">What this campaign really cost</p>
-  <div class="cost"><div><b>${calls}</b><span>AI calls (coins)</span></div><div><b>${mins||'–'}</b><span>minutes of work</span></div><div><b>${agreed}</b><span>tasks the team agreed on</span></div><div><b>${dis}</b><span>disagreements the board settled</span></div></div>${decs.length?`<p class="k">Board decisions</p><div class="box">${esc(decs.map(d=>d.text).join('\n'))}</div>`:''}
-  <p class="k">Quote to the client</p>
-  <div class="cost"><div><b>$${ads.toLocaleString()}</b><span>ad spending (media plan)</span></div><div><b>$${fee.toLocaleString()}</b><span>agency fee (${calls} calls × $${snap.rate||0})</span></div><div><b>$${(ads+fee).toLocaleString()}</b><span>total</span></div></div>
-  <p class="note" style="color:#5b6480">Made by ${esc(snap.agency)} · board: ${esc(snap.chair||'the student')} · every agent is an AI; the board is human.</p>`}
+  <p class="k">Shape and colour study · ${esc(nm('Art'))}</p>${box(art,'Study')}
+  <p class="k">Website · ${esc(nm('Web'))}</p>${html?`<iframe sandbox="" title="Home page" srcdoc="${esc(html)}"></iframe>`:''}${box(web,'Website')}
+  <p class="k">Business study · ${esc(nm('Strategist'))}</p>${box(strat,'Business study')}
+  <p class="k">Marketing plan · ${esc(nm('Marketing'))}</p>${box(mk,'Marketing plan')}
+  <p class="k">What building this company cost the agency</p>
+  <div class="cost"><div><b>${calls}</b><span>AI calls (coins)</span></div><div><b>${mins||'–'}</b><span>minutes of work</span></div><div><b>${ops}</b><span>opinions given in team meetings</span></div><div><b>${agreed}</b><span>deliverables the team agreed on</span></div><div><b>${dis}</b><span>disagreements the board settled</span></div></div>${decs.length?`<p class="k">Board decisions</p><div class="box">${esc(decs.map(d=>d.text).join('\n'))}</div>`:''}
+  <p class="k">Quote to the founder (what this would cost from real professionals)</p>
+  <div class="cost">${quote.map(q=>`<div><b>$${q[1].toLocaleString()}</b><span>${esc(q[0])}</span></div>`).join('')}<div><b>$${fee.toLocaleString()}</b><span>agency fee: ${calls} calls × $${snap.rate||0}</span></div><div style="background:#d9a521;color:#1b2a5a"><b>$${(qsum+fee).toLocaleString()}</b><span>total quote</span></div></div>
+  ${adbud?`<p class="note" style="color:#5b6480">Plus $${adbud.toLocaleString()} of ad spending in the marketing plan${c.bud?' · the founder has $'+esc(c.bud)+' to start':''}.</p>`:''}
+  <p class="note" style="color:#5b6480">Made by ${esc(snap.agency)} · board: ${esc(snap.chair||'the student')} · every agent is an AI; the board is human. Prices are the agents' estimates.</p>`}
 let viewing=null;
-function renderSheet(){$('sheet').innerHTML=sheetHTML(viewing||S);$('cmsg').innerHTML=viewing?'Showing an archived campaign. <button class="btn ghost" id="backcur" style="min-height:36px;padding:6px 12px">Back to the current campaign</button>':'';const bb=$('backcur');if(bb)bb.onclick=()=>{viewing=null;renderSheet()}}
+function renderSheet(){$('sheet').innerHTML=sheetHTML(viewing||S);$('cmsg').innerHTML=viewing?'Showing an archived company. <button class="btn ghost" id="backcur" style="min-height:36px;padding:6px 12px">Back to the current company</button>':'';const bb=$('backcur');if(bb)bb.onclick=()=>{viewing=null;renderSheet()}}
 $('print').onclick=()=>window.print();
 // ---------- gallery ----------
-function renderGallery(){$('gal').innerHTML=S.gallery.map((g,i)=>{const a=latest(g.tasks,'Art'),svg=a?svgOf(a):null;return `<div class="c" data-g="${i}" role="button" tabindex="0"><div class="logo">${svg&&window.DOMPurify?DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']}):'<span class="note">no logo</span>'}</div><b>${esc(g.client.name||'(client)')}</b><p class="note">${new Date(g.at).toLocaleDateString()} · ${COINS-g.coins} calls · ${g.log.filter(l=>l.kind==='escalate').length} disagreements</p></div>`}).join('')||'<p class="note">No past campaigns yet. Use "New client" in the Agency tab to archive one.</p>'}
+function renderGallery(){$('gal').innerHTML=S.gallery.map((g,i)=>{const a=latest(g.tasks,'Art'),svg=a?svgOf(a):null;return `<div class="c" data-g="${i}" role="button" tabindex="0"><div class="logo">${svg&&window.DOMPurify?DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']}):'<span class="note">no logo</span>'}</div><b>${esc(g.client.name||'(client)')}</b><p class="note">${esc(g.client.what||'')}</p><p class="note">${new Date(g.at).toLocaleDateString()} · ${COINS-g.coins} calls · ${g.log.filter(l=>l.kind==='escalate').length} disagreements</p></div>`}).join('')||'<p class="note">No past companies yet. Use "New company" to archive the current one.</p>'}
 const openG=e=>{const c=e.target.closest('[data-g]');if(!c)return;viewing=S.gallery[+c.dataset.g];location.hash='#campaign';renderSheet()};$('gal').onclick=openG;$('gal').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openG(e)}};
 // ---------- board log ----------
 function renderLog(){const c=k=>S.log.filter(l=>l.kind===k).length;
-  $('bstats').innerHTML=[['Approved by board',c('approve')],['Sent back',c('redo')],['Team agreed',c('team-approve')],['Disagreements',c('escalate')],['Board decisions A/B',c('decision')],['AI calls',COINS-S.coins]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  $('bstats').innerHTML=[['Approved by board',c('approve')],['Sent back',c('redo')],['Opinions',c('opinion')],['Team agreed',c('team-approve')],['Disagreements',c('escalate')],['Board decisions A/B',c('decision')],['AI calls',COINS-S.coins]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
   $('log').innerHTML=S.log.slice().reverse().map(l=>`<li><span class="mono" style="color:var(--soft)">${new Date(l.t).toLocaleString()}</span> · <b>${esc(l.kind)}</b> · ${esc(l.text)}</li>`).join('')||'<li class="note">Nothing yet.</li>'}
 $('copylog').onclick=async()=>{const csv='time,kind,task,text\n'+S.log.map(l=>[new Date(l.t).toISOString(),l.kind,l.task||'',JSON.stringify(l.text)].join(',')).join('\n');try{await navigator.clipboard.writeText(csv);$('lmsg').textContent='Copied.'}catch(e){$('lmsg').textContent='Copy blocked by the browser.'}};
-let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to reset this campaign';setTimeout(()=>{armed=false;$('reset').textContent='Reset this campaign'},4000);return}S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;save();armed=false;$('reset').textContent='Reset this campaign';renderAll()};
+let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to reset this company';setTimeout(()=>{armed=false;$('reset').textContent='Reset this campaign'},4000);return}S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;S.kick='';save();armed=false;$('reset').textContent='Reset this company';renderAll()};
 // ---------- experiment ----------
 function renderExp(){$('exp').innerHTML=S.exp.map((r,i)=>`<tr><td>${esc(r.run)}</td><td>${r.calls}</td><td>${r.secs}</td><td>${r.words}</td><td>${r.redos}</td><td><input type="text" value="${esc(r.q||'')}" data-q="${i}" style="width:60px;padding:4px;text-align:right" aria-label="quality"></td></tr>`).join('')||'<tr><td colspan="6" class="note" style="text-align:left">No runs yet.</td></tr>'}
 $('exp').oninput=e=>{const q=e.target.closest('[data-q]');if(q){S.exp[+q.dataset.q].q=q.value.slice(0,3);save()}};
-async function runA(){if(!S.client.brief){$('expout').textContent='Save the brief first.';return}const t0=Date.now();$('expout').innerHTML='<p class="note">Running A…</p>';
-  try{const txt=await askAI('Director',`Do the WHOLE campaign yourself, alone, in one answer: slogan, a simple SVG logo, a 20-second ad script, a one-page HTML and a media plan with budget.`);
+async function runA(){if(!S.client.name){$('expout').textContent='Describe the company first.';return}const t0=Date.now();$('expout').innerHTML='<p class="note">Running A…</p>';
+  try{const txt=await askAI('Director',`Build the WHOLE company yourself, alone, in one answer: slogan, a simple SVG logo with colours, a short business study with costs and prices, a one-page HTML and a marketing plan with budget.`);
     S.exp.push({run:'A · one agent',calls:1,secs:Math.round((Date.now()-t0)/1000),words:words(txt),redos:0});save();renderExp();$('expout').innerHTML=`<div class="out">${esc(txt)}</div>`}catch(e){$('expout').textContent=e.message||String(e)}}
-async function runB(){if(!S.team.Director||!S.client.brief){$('expout').textContent='Needs a Director and a brief.';return}const staff=ORDER.filter(r=>r!=='Director'&&S.team[r]);const t0=Date.now();let calls=0,wd=0,redos=0,out='';$('expout').innerHTML='<p class="note">Running B: the Director plans, agents work, the Director judges…</p>';
-  try{const plan=await askAI('Director',`Plan the brief into tasks. Agents (role codes): ${staff.join(', ')}. Answer ONLY lines "CODE: task", one per agent.`);calls++;
+async function runB(){if(!S.team.Director||!S.client.name){$('expout').textContent='Needs a Director and a company.';return}const staff=ORDER.filter(r=>r!=='Director'&&S.team[r]);const t0=Date.now();let calls=0,wd=0,redos=0,out='';$('expout').innerHTML='<p class="note">Running B: the Director plans, agents work, the Director judges…</p>';
+  try{const plan=await askAI('Director',`Plan this company into tasks. Agents (role codes): ${staff.join(', ')}. Answer ONLY lines "CODE: task", one per agent.`);calls++;
     for(const ln of plan.split('\n')){const m=ln.match(/^\s*[-*\d.]*\s*([A-Za-z]+)\s*:\s*(.+)$/);if(!m||!S.team[m[1]]||m[1]==='Director')continue;
       let res=await askAI(m[1],m[2]);calls++;const judge=await askAI('Director',m[2],{raw:`Your ${ROLES[m[1]].title} delivered this for the task "${m[2]}":\n\n${res.slice(0,3000)}\n\nAnswer exactly "APPROVE" or "REDO: <one-sentence note>".`});calls++;
       if(/^\s*REDO/i.test(judge)){redos++;res=await askAI(m[1],m[2],judge.replace(/^\s*REDO:?\s*/i,''));calls++}
@@ -328,7 +360,7 @@ async function runB(){if(!S.team.Director||!S.client.brief){$('expout').textCont
     S.exp.push({run:'B · AI board',calls,secs:Math.round((Date.now()-t0)/1000),words:wd,redos});save();renderExp();$('expout').innerHTML=`<div class="out">${esc(out.trim())}</div>`}catch(e){$('expout').textContent=e.message||String(e)}}
 $('runA').onclick=runA;$('runB').onclick=runB;
 $('recC').onclick=()=>{const done=S.tasks.filter(t=>t.status==='done');if(!done.length){$('expout').textContent='Approve some work in the Work tab first.';return}
-  S.exp.push({run:'C · team + human board',calls:done.reduce((a,t)=>a+(t.calls||1),0)+S.log.filter(l=>l.kind==='plan').length,secs:done.reduce((a,t)=>a+(t.secs||0),0),words:done.reduce((a,t)=>a+words(t.out),0),redos:S.log.filter(l=>l.kind==='redo'||l.kind==='dir-change').length});save();renderExp()};
+  S.exp.push({run:'C · team + human board',calls:done.reduce((a,t)=>a+(t.calls||1),0)+S.log.filter(l=>l.kind==='kickoff').length,secs:done.reduce((a,t)=>a+(t.secs||0),0),words:done.reduce((a,t)=>a+words(t.out),0),redos:S.log.filter(l=>l.kind==='redo'||l.kind==='dir-change').length});save();renderExp()};
 // ---------- routing ----------
 function renderAll(){renderKey();renderAgency();renderTeam();renderTasks();renderSheet();renderGallery();renderLog();renderExp()}
 function route(){const h=location.hash.slice(1),v=['agency','team','tasks','campaign','gallery','board','experiment'].includes(h)?h:'agency';if(v!=='campaign')viewing=null;
