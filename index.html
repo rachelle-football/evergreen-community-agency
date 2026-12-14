@@ -211,6 +211,9 @@ $('clearkey').onclick=()=>{api.key='';try{localStorage.removeItem(KEY2)}catch(e)
 async function viaApi(msg){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':api.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:api.model,max_tokens:2500,messages:[{role:'user',content:msg}]})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error('API: '+(j.error?.message||r.status));return {text:(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('')}}
 const words=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
+const tidy=t=>{t=String(t||'');const blocks=[];t=t.replace(/```[\s\S]*?```/g,m=>{blocks.push(m);return '\u0000'+(blocks.length-1)+'\u0000'});t=t.replace(/<svg[\s\S]*?<\/svg>/gi,m=>{blocks.push(m);return '\u0000'+(blocks.length-1)+'\u0000'});
+  t=t.replace(/\*\*(.*?)\*\*/g,'$1').replace(/__(.*?)__/g,'$1').replace(/^#{1,6}\s+/gm,'').replace(/^\s*[-*]\s+/gm,'- ').replace(/`([^`\n]+)`/g,'$1');
+  return t.replace(/\u0000(\d+)\u0000/g,(m,i)=>blocks[+i])};
 const nm=r=>S.team[r]?.name||ROLES[r]?.title||r;
 const briefText=()=>{const c=S.client;return `New company: ${c.name||'(no name yet)'}. What it does: ${c.what||'(not given)'}.${c.aud?' Customers: '+c.aud+'.':' Customers: not given; the agency decides who they are (a school community in Lebanon is the default) and says so.'}${c.bud?' Money to start: $'+c.bud+'.':' Money to start: not given; the Strategist estimates what is needed.'}${c.brief?'\nMust appear: '+c.brief:''}${c.prio?'\nBoard priorities: '+c.prio:'\nBoard priorities: none given; keep it simple, honest and affordable for a school community.'}\nThe company needs: ${Object.keys(DELIV).filter(k=>c.want?.[k]).map(k=>DELIV[k].title).join(', ')||'(nothing chosen)'}.`};
 function addLog(kind,text,task){S.log.push({t:Date.now(),kind,text,task});save()}
@@ -220,7 +223,7 @@ async function askAI(role,task,feedback){
   const e=S.team[role];const sys=`Agency: ${S.agency}. ${briefText()}${S.kick?'\nDirector\'s kickoff: '+S.kick.slice(0,800):''}\nYou are ${e?e.name:ROLES[role].title}, ${ROLES[role].title} of this agency. Job description: ${e?e.job:ROLES[role].job}\nRules: answer in under 350 words unless the job needs a full HTML or SVG. Be specific to this company. Do not invent facts; mark estimates as estimates.`;
   const msg=feedback&&feedback.raw?`${sys}\n\n${feedback.raw}`:feedback?`${sys}\n\nTask: ${task}\n\nThe board sent your previous work back with this note: "${feedback}". Redo the task taking the note into account.`:`${sys}\n\nTask: ${task}`;
   S.coins--;save();renderCoins();if(!S.t0){S.t0=Date.now();save()}
-  const r=sample?await sample(msg,{modelTier:'default'}):await viaApi(msg);return r.text;
+  const r=sample?await sample(msg,{modelTier:'default'}):await viaApi(msg);return tidy(r.text);
 }
 // ---------- agency + brief ----------
 function renderAgency(){$('aname').value=S.agency;$('chair').value=S.chair;$('rate').value=S.rate;const c=S.client;$('cname').value=c.name;$('cwhat').value=c.what||'';$('caud').value=c.aud;$('cbud').value=c.bud;$('cbrief').value=c.brief;$('cprio').value=c.prio||'';document.querySelectorAll('#wants input').forEach(i=>i.checked=!!(c.want||{})[i.dataset.w]);
