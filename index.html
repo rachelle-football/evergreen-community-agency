@@ -70,12 +70,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div><h1>Evergreen Community Agency</h1><p>A new company is born here in minutes: logo, website, business study and marketing plan, made by a team of AI agents who give their opinions, argue, and come to the human board only when they disagree.</p></div>
- <nav aria-label="Views"><a href="#agency">New company</a><a href="#team">Team</a><a href="#tasks">Work</a><a href="#campaign">Company kit</a><a href="#gallery">Gallery</a><a href="#board">Board log</a><a href="#experiment">Experiment</a></nav>
+ <div><h1>Evergreen Community Agency</h1><p>Our agency. Every employee is an AI agent with a job. The board gives the team a project; they work, give their opinions, argue, and come to the board only when they disagree.</p></div>
+ <nav aria-label="Views"><a href="#agency">New project</a><a href="#team">Our team</a><a href="#tasks">Work</a><a href="#campaign">Deliverables</a><a href="#gallery">Past projects</a><a href="#board">Board log</a><a href="#experiment">Experiment</a></nav>
 </div></header>
 <main>
 <section class="view" id="v-agency">
- <div class="card"><h2>1 · The agency</h2>
+ <div class="card"><h2>1 · Our agency</h2>
   <div class="grid" style="margin-top:12px">
    <div><label class="l" for="aname">Agency name</label><input type="text" id="aname" maxlength="40" value="Evergreen Community Agency"></div>
    <div><label class="l" for="chair">Board of directors (the human)</label><input type="text" id="chair" maxlength="40" placeholder="e.g. Ali"></div>
@@ -90,7 +90,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
   </div>
   <div class="row" style="margin-top:12px"><button class="btn" id="savekey">Save key</button><button class="btn ghost" id="clearkey">Remove key</button><label class="chk" style="font-weight:400"><input type="checkbox" id="showkey"> Show key</label><span class="note" id="kmsg"></span></div>
  </div>
- <div class="card"><h2>2 · The new company</h2><p class="note">A visitor gives a name and what the company does. The agency works out everything else: customers, costs, prices, look.</p>
+ <div class="card"><h2>2 · New project: a company to build</h2><p class="note">The board gives the team a client: a company name and what it does. The team works out everything else: customers, costs, prices, look.</p>
   <div class="grid" style="margin-top:12px">
    <div><label class="l" for="cname">Company name</label><input type="text" id="cname" maxlength="60" placeholder="e.g. Cedar Kids"></div>
    <div><label class="l" for="cwhat">What it does (its domain)</label><input type="text" id="cwhat" maxlength="120" placeholder="e.g. T-shirts and stickers about the Lebanese cedar"></div>
@@ -112,12 +112,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
   <label class="l" for="cprio" style="margin-top:12px">Board priorities (what matters most if the team must choose)</label>
   <input type="text" id="cprio" maxlength="200" placeholder="optional, e.g. simple and cheap beats fancy">
   </details>
-  <div class="row" style="margin-top:12px"><button class="btn gold" id="savebrief">Save</button><button class="btn ghost" id="newclient">New company (archive this one)</button><span class="note" id="bmsg"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn gold" id="savebrief">Save</button><button class="btn ghost" id="newclient">New project (archive this one)</button><span class="note" id="bmsg"></span></div>
  </div>
 </section>
 
 <section class="view" id="v-team">
- <div class="card"><h2>3 · The team</h2><p class="note">Everyone below the board is an AI agent. Each has a job description you can edit, like a real contract.</p>
+ <div class="card"><h2>3 · Our team</h2><p class="note">Our employees. Everyone below the board is an AI agent with a job description, like a real contract.</p>
   <div class="org" id="org"></div>
  </div>
  <div class="card"><h3>Hire or edit an agent</h3>
@@ -135,7 +135,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
  <div class="card"><h2>4 · Work</h2><div id="kickoff"></div>
   <div class="grid" style="margin-top:12px">
    <div><label class="l" for="tto">To</label><select id="tto"></select></div>
-   <div><label class="l" for="coins">Coins left for this company</label><p class="mono" id="coins" style="margin:8px 0 0;font-size:22px"></p></div>
+   <div><label class="l" for="coins">Coins left for this project</label><p class="mono" id="coins" style="margin:8px 0 0;font-size:22px"></p></div>
   </div>
   <label class="l" for="ttext" style="margin-top:12px">Task</label>
   <textarea id="ttext" maxlength="500" placeholder="e.g. Write the slogan and three lines for the landing page."></textarea>
@@ -144,7 +144,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
    <div><label class="l" for="maxr">Max discussion rounds before it comes to the board</label><select id="maxr"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div>
    <div><label class="l" for="opin">Team meeting</label><select id="opin"><option value="all">Every agent gives an opinion on each deliverable</option><option value="off">Only the Director reviews</option></select></div>
   </div>
-  <div class="row" style="margin-top:12px"><button class="btn gold" id="askceo">Start the company: kickoff, then the team works</button><button class="btn" id="assign">Assign this one task</button><span class="note" id="amsg"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn gold" id="askceo">Give the project to the team: kickoff, then they work</button><button class="btn" id="assign">Assign this one task</button><span class="note" id="amsg"></span></div>
  </div>
  <div class="tabs" role="group" aria-label="Filter"><button class="btn ghost" data-f="all" aria-pressed="true">All</button><button class="btn ghost" data-f="review">Needs the board</button><button class="btn ghost" data-f="done">Approved</button></div>
  <div id="tasks"></div>
@@ -156,7 +156,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </section>
 
 <section class="view" id="v-gallery">
- <div class="card"><h2>Past companies</h2><p class="note">Every company the agency built. Tap one to see its kit.</p><div class="gal" id="gal" style="margin-top:12px"></div></div>
+ <div class="card"><h2>Past projects</h2><p class="note">Every company our team built. Tap one to see its deliverables.</p><div class="gal" id="gal" style="margin-top:12px"></div></div>
 </section>
 
 <section class="view" id="v-board">
@@ -164,7 +164,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
   <div class="stats" style="margin:14px 0" id="bstats"></div>
   <div id="record"></div>
   <details style="margin-top:16px"><summary class="note" style="cursor:pointer">Full technical log (every event with its time)</summary><ol class="log" id="log" style="margin-top:10px"></ol></details>
-  <div class="row" style="margin-top:12px"><button class="btn" id="copylog">Copy log as CSV</button><button class="btn ghost" id="reset">Reset this company</button><span class="note" id="lmsg"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="copylog">Copy log as CSV</button><button class="btn ghost" id="reset">Reset this project</button><span class="note" id="lmsg"></span></div>
  </div>
 </section>
 
@@ -207,7 +207,7 @@ const notice=document.createElement('p');notice.className='notice';$('v-tasks').
 window.addEventListener('hashchange',()=>{if(location.hash==='#setup'){location.hash='#agency';setTimeout(()=>{$('keycard').style.display='';$('keycard').scrollIntoView()},50)}});
 function renderKey(){$('akey').value=api.key;$('amodel').value=api.model;const inClaude=!!sample;$('keycard').style.display=(location.hash==='#setup'||(!inClaude&&!api.key))?'':'none';
   $('keynote').textContent=inClaude?'This page is open inside claude.ai, so the agents ask Claude directly. No key needed.':'Outside claude.ai the agents need a Claude API key (console.anthropic.com). Each AI call costs a little real money; the key is saved only in this browser.';
-  notice.style.display=(inClaude||api.key)?'none':'';notice.textContent='The agents cannot think yet. Ask the board to run the setup once (open the app with #setup at the end of the link).'}
+  notice.style.display=(inClaude||api.key)?'none':'';notice.textContent='The team cannot think yet. Ask the board to run the setup once (open the app with #setup at the end of the link).'}
 $('showkey').onchange=()=>{$('akey').type=$('showkey').checked?'text':'password'};
 $('savekey').onclick=()=>{api.key=$('akey').value.trim();api.model=$('amodel').value;try{localStorage.setItem(KEY2,JSON.stringify(api))}catch(e){}$('kmsg').textContent=api.key?'Key saved in this browser.':'No key.';renderKey()};
 $('clearkey').onclick=()=>{api.key='';try{localStorage.removeItem(KEY2)}catch(e){}$('akey').value='';$('kmsg').textContent='Key removed.';renderKey()};
@@ -233,9 +233,9 @@ async function askAI(role,task,feedback){
 }
 // ---------- agency + brief ----------
 function renderAgency(){$('aname').value=S.agency;$('chair').value=S.chair;$('rate').value=S.rate;const c=S.client;$('cname').value=c.name;$('cwhat').value=c.what||'';$('caud').value=c.aud;$('cbud').value=c.bud;$('cbrief').value=c.brief;$('cprio').value=c.prio||'';document.querySelectorAll('#wants input').forEach(i=>i.checked=!!(c.want||{})[i.dataset.w]);
-  $('astats').innerHTML=[['Agents',Object.keys(S.team).length],['Companies built',S.gallery.length],['Tasks this company',S.tasks.length],['Coins left',S.coins]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}
-$('savebrief').onclick=()=>{S.agency=$('aname').value.trim()||'Evergreen Community Agency';S.chair=$('chair').value.trim();S.rate=Math.max(0,+$('rate').value||0);const want={};document.querySelectorAll('#wants input').forEach(i=>want[i.dataset.w]=i.checked);S.client={name:$('cname').value.trim(),what:$('cwhat').value.trim(),aud:$('caud').value.trim(),bud:$('cbud').value.trim(),brief:$('cbrief').value.trim(),prio:$('cprio').value.trim(),want};addLog('brief',`Company brief saved: ${S.client.name||'(no name)'}`);save();$('bmsg').textContent=S.client.name&&S.client.what?'Saved. Go to Work and start the company.':'Give a name and what it does.';renderAgency()};
-$('newclient').onclick=()=>{if(S.tasks.length||S.client.name){S.gallery.push(snapshot())}S.client={name:'',what:'',aud:'',bud:'',brief:'',prio:'',want:{logo:true,website:true,study:true,marketing:true}};S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;S.kick='';save();$('bmsg').textContent='Archived. Describe the new company.';renderAll()};
+  $('astats').innerHTML=[['Employees',Object.keys(S.team).length],['Projects done',S.gallery.length],['Tasks this project',S.tasks.length],['Coins left',S.coins]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}
+$('savebrief').onclick=()=>{S.agency=$('aname').value.trim()||'Evergreen Community Agency';S.chair=$('chair').value.trim();S.rate=Math.max(0,+$('rate').value||0);const want={};document.querySelectorAll('#wants input').forEach(i=>want[i.dataset.w]=i.checked);S.client={name:$('cname').value.trim(),what:$('cwhat').value.trim(),aud:$('caud').value.trim(),bud:$('cbud').value.trim(),brief:$('cbrief').value.trim(),prio:$('cprio').value.trim(),want};addLog('brief',`Company brief saved: ${S.client.name||'(no name)'}`);save();$('bmsg').textContent=S.client.name&&S.client.what?'Saved. Go to Work and give the project to the team.':'Give a name and what it does.';renderAgency()};
+$('newclient').onclick=()=>{if(S.tasks.length||S.client.name){S.gallery.push(snapshot())}S.client={name:'',what:'',aud:'',bud:'',brief:'',prio:'',want:{logo:true,website:true,study:true,marketing:true}};S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;S.kick='';save();$('bmsg').textContent='Archived. Describe the new project.';renderAll()};
 function snapshot(){return {at:Date.now(),client:JSON.parse(JSON.stringify(S.client)),tasks:JSON.parse(JSON.stringify(S.tasks)),log:S.log.slice(),coins:S.coins,rate:S.rate,t0:S.t0,agency:S.agency,chair:S.chair,kick:S.kick}}
 // ---------- team ----------
 function renderTeam(){const chair=`<div class="badge board"><div class="av">★</div><div><b>${esc(S.chair||'You')}</b><small>Board of directors (human)</small></div></div>`;
@@ -308,13 +308,13 @@ $('mode').onchange=()=>{S.mode=$('mode').value;save()};$('maxr').onchange=()=>{S
 const newTask=(role,text)=>{const t={id:(S.tasks.at(-1)?.id||0)+1,role,text,status:'todo',rounds:0};S.tasks.push(t);return t};
 $('assign').onclick=()=>{const role=$('tto').value,text=$('ttext').value.trim();if(!role||!S.team[role]){$('amsg').textContent='Hire an agent first.';return}if(!text){$('amsg').textContent='Write the task.';return}
   const t=newTask(role,text);addLog('assign',`Board assigned #${t.id} to ${nm(role)}: ${text}`,t.id);$('ttext').value='';$('amsg').textContent='';run(t)};
-$('askceo').onclick=async()=>{if(!S.team.Director){$('amsg').textContent='Hire a Creative Director first.';return}if(!S.client.name||!S.client.what){$('amsg').textContent='Give the company a name and a domain first (New company tab).';return}
+$('askceo').onclick=async()=>{if(!S.team.Director){$('amsg').textContent='Hire a Creative Director first.';return}if(!S.client.name||!S.client.what){$('amsg').textContent='Describe the project first (New project tab).';return}
   const plan=[];for(const k of Object.keys(DELIV))if(S.client.want?.[k])for(const [role,text] of DELIV[k].tasks)if(S.team[role])plan.push({role,text,deliv:k});
   if(!plan.length){$('amsg').textContent='Choose what the company needs, and hire the team.';return}
-  if(S.tasks.some(t=>t.planned)){$('amsg').textContent='This company is already in progress. Approve what is waiting, or use "New company" to start another one.';return}$('amsg').textContent='Kickoff meeting…';$('askceo').disabled=true;
+  if(S.tasks.some(t=>t.planned)){$('amsg').textContent='This project is already in progress. Decide what is waiting, or use "New project" to start another one.';return}$('amsg').textContent='Kickoff meeting…';$('askceo').disabled=true;
   try{S.kick=(await askAI('Director',`Run the kickoff meeting in under 120 words: say in your own words what this company is, who it is for, what will make it work, and one sentence of direction to each of: ${plan.map(p=>nm(p.role)+' ('+ROLES[p.role].title+')').join(', ')}.`)).trim();addLog('kickoff',`Kickoff: ${S.kick.slice(0,140)}`);
     for(const p of plan){const t=newTask(p.role,p.text);t.planned=true;t.deliv=p.deliv}addLog('plan',`${plan.length} tasks started for ${Object.keys(DELIV).filter(k=>S.client.want?.[k]).map(k=>DELIV[k].title).join(', ')}`);save();renderTasks();$('amsg').textContent=`${plan.length} tasks. The team is working…`;
-    for(const t of S.tasks.filter(t=>t.status==='todo'&&!t.out))await run(t);$('amsg').textContent='Done. See the Company kit tab.'}catch(e){$('amsg').textContent=e.message||String(e)}
+    for(const t of S.tasks.filter(t=>t.status==='todo'&&!t.out))await run(t);$('amsg').textContent='Done. See the Deliverables tab.'}catch(e){$('amsg').textContent=e.message||String(e)}
   $('askceo').disabled=false};
 $('tasks').onclick=e=>{const sd=e.target.closest('[data-side]');if(sd){const id=+sd.dataset.id,t=S.tasks.find(x=>x.id===id),note=($('tasks').querySelector(`[data-note="${id}"]`)||{}).value?.trim()||'';
     if(sd.dataset.side==='agent'){t.status='done';t.by='board';t.note=`Board sided with ${nm(t.role)}${note?': '+note:''}`;addLog('decision',`Board sided with ${nm(t.role)} over ${nm('Director')} on #${id}${note?': '+note:''}`,id);save();renderTasks();renderAgency()}
@@ -329,7 +329,7 @@ const latest=(tasks,role)=>tasks.filter(t=>t.role===role&&t.out&&!String(t.out).
 const line=(t,re)=>t?((t.out.match(re)||[])[1]||'').trim():'';
 const costOf=t=>t?+((t.out.match(/COST:\s*\$?\s*([\d,]+)/i)||[])[1]||'').replace(/,/g,'')||0:0;
 function sheetHTML(snap){const c=snap.client,T=snap.tasks,art=latest(T,'Art'),copy=latest(T,'Copy'),web=latest(T,'Web'),strat=latest(T,'Strategist'),mk=latest(T,'Marketing');
-  if(!c.name&&!T.length)return '<p class="note">No company yet. Describe one in the New company tab and start it in Work.</p>';
+  if(!c.name&&!T.length)return '<p class="note">No project yet. Describe one in the New project tab and give it to the team in Work.</p>';
   const svg=art?svgOf(art):null,html=web?htmlOf(web):null;
   const slogan=line(copy,/SLOGAN:\s*(.+)/i).replace(/^["“]|["”]$/g,'');
   const colors=(line(art,/COLORS?:\s*(.+)/i).match(/#[0-9a-f]{3,6}/gi)||[]).slice(0,6);
@@ -340,7 +340,7 @@ function sheetHTML(snap){const c=snap.client,T=snap.tasks,art=latest(T,'Art'),co
   const quote=[['Logo & brand (design)',costOf(art)],['Slogan, texts, ad script',costOf(copy)],['Website',costOf(web)],['Business study',costOf(strat)],['Marketing plan',costOf(mk)]].filter(q=>q[1]>0);const qsum=quote.reduce((a,q)=>a+q[1],0);
   const clean=t=>{let o=tidy(t.out);const sv=svgOf(t);if(sv)o=o.replace(sv,'');o=o.replace(/```(?:html)?[\s\S]*?```/gi,'[home page shown above]');return o.trim()};
   const box=(t,label)=>t?`<div class="box">${esc(clean(t))}</div>`:`<p class="note">${label} not delivered yet.</p>`;
-  return `<p class="k">Company kit</p><h2>${esc(c.name||'(company)')}</h2><p style="margin:0;color:#5b6480">${esc(c.what||'')}${c.aud?' · for '+esc(c.aud):''}</p>
+  return `<p class="k">Deliverables</p><h2>${esc(c.name||'(company)')}</h2><p style="margin:0;color:#5b6480">${esc(c.what||'')}${c.aud?' · for '+esc(c.aud):''}</p>
   ${snap.kick?`<p class="k">Kickoff by ${esc(nm('Director'))}</p><div class="box">${esc(snap.kick)}</div>`:''}
   ${pending?`<p class="notice">${pending} task(s) still in progress or waiting for the board.</p>`:''}
   <div class="grid" style="margin-top:8px"><div><p class="k">Logo · ${esc(nm('Art'))}</p>${svg&&window.DOMPurify?`<div class="logo">${DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']})}</div>`:'<p class="note">Logo not delivered yet.</p>'}${colors.length?`<p style="margin:10px 0 0">${colors.map(h=>`<span class="sw" style="background:${esc(h)}"></span>`).join('')}<span class="note" style="display:inline">${esc(colors.join(' '))}</span></p>`:''}</div>
@@ -349,17 +349,17 @@ function sheetHTML(snap){const c=snap.client,T=snap.tasks,art=latest(T,'Art'),co
   <p class="k">Website · ${esc(nm('Web'))}</p>${html?`<iframe sandbox="" title="Home page" srcdoc="${esc(html)}"></iframe>`:''}${box(web,'Website')}
   <p class="k">Business study · ${esc(nm('Strategist'))}</p>${box(strat,'Business study')}
   <p class="k">Marketing plan · ${esc(nm('Marketing'))}</p>${box(mk,'Marketing plan')}
-  <p class="k">What building this company cost the agency</p>
+  <p class="k">What this project cost our agency</p>
   <div class="cost"><div><b>${calls}</b><span>AI calls (coins)</span></div><div><b>${mins||'–'}</b><span>minutes of work</span></div><div><b>${ops}</b><span>opinions given in team meetings</span></div><div><b>${agreed}</b><span>deliverables the team agreed on</span></div><div><b>${dis}</b><span>disagreements the board settled</span></div></div>${decs.length?`<p class="k">Board decisions</p><div class="box">${esc(decs.map(d=>d.text).join('\n'))}</div>`:''}
   <p class="k">Quote to the founder (what this would cost from real professionals)</p>
   <div class="cost">${quote.map(q=>`<div><b>$${q[1].toLocaleString()}</b><span>${esc(q[0])}</span></div>`).join('')}<div><b>$${fee.toLocaleString()}</b><span>agency fee: ${calls} calls × $${snap.rate||0}</span></div><div style="background:#d9a521;color:#1b2a5a"><b>$${(qsum+fee).toLocaleString()}</b><span>total quote</span></div></div>
   ${adbud?`<p class="note" style="color:#5b6480">Plus $${adbud.toLocaleString()} of ad spending in the marketing plan${c.bud?' · the founder has $'+esc(c.bud)+' to start':''}.</p>`:''}
   <p class="note" style="color:#5b6480">Made by ${esc(snap.agency)} · board: ${esc(snap.chair||'the student')} · every agent is an AI; the board is human. Prices are the agents' estimates.</p>`}
 let viewing=null;
-function renderSheet(){$('sheet').innerHTML=sheetHTML(viewing||S);$('cmsg').innerHTML=viewing?'Showing an archived company. <button class="btn ghost" id="backcur" style="min-height:36px;padding:6px 12px">Back to the current company</button>':'';const bb=$('backcur');if(bb)bb.onclick=()=>{viewing=null;renderSheet()}}
+function renderSheet(){$('sheet').innerHTML=sheetHTML(viewing||S);$('cmsg').innerHTML=viewing?'Showing a past project. <button class="btn ghost" id="backcur" style="min-height:36px;padding:6px 12px">Back to the current project</button>':'';const bb=$('backcur');if(bb)bb.onclick=()=>{viewing=null;renderSheet()}}
 $('print').onclick=()=>window.print();
 // ---------- gallery ----------
-function renderGallery(){$('gal').innerHTML=S.gallery.map((g,i)=>{const a=latest(g.tasks,'Art'),svg=a?svgOf(a):null;return `<div class="c" data-g="${i}" role="button" tabindex="0"><div class="logo">${svg&&window.DOMPurify?DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']}):'<span class="note">no logo</span>'}</div><b>${esc(g.client.name||'(client)')}</b><p class="note">${esc(g.client.what||'')}</p><p class="note">${new Date(g.at).toLocaleDateString()} · ${COINS-g.coins} calls · ${g.log.filter(l=>l.kind==='escalate').length} disagreements</p></div>`}).join('')||'<p class="note">No past companies yet. Use "New company" to archive the current one.</p>'}
+function renderGallery(){$('gal').innerHTML=S.gallery.map((g,i)=>{const a=latest(g.tasks,'Art'),svg=a?svgOf(a):null;return `<div class="c" data-g="${i}" role="button" tabindex="0"><div class="logo">${svg&&window.DOMPurify?DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','a']}):'<span class="note">no logo</span>'}</div><b>${esc(g.client.name||'(client)')}</b><p class="note">${esc(g.client.what||'')}</p><p class="note">${new Date(g.at).toLocaleDateString()} · ${COINS-g.coins} calls · ${g.log.filter(l=>l.kind==='escalate').length} disagreements</p></div>`}).join('')||'<p class="note">No past projects yet. Use "New project" to archive the current one.</p>'}
 const openG=e=>{const c=e.target.closest('[data-g]');if(!c)return;viewing=S.gallery[+c.dataset.g];location.hash='#campaign';renderSheet()};$('gal').onclick=openG;$('gal').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openG(e)}};
 // ---------- board log ----------
 function renderLog(){const c=k=>S.log.filter(l=>l.kind===k).length;
@@ -386,7 +386,7 @@ function renderLog(){const c=k=>S.log.filter(l=>l.kind===k).length;
     return `<div class="rec" style="border-left:6px solid ${rc(t.role)}"><h3>${esc(WHAT[t.role]||t.role)} <span style="color:${rc(t.role)}">· ${esc(nm(t.role))}</span> ${st}</h3>${rows.join('')}</div>`}).join('')||'<p class="note">Nothing yet. Start a company in Work.</p>';
   $('log').innerHTML=S.log.slice().reverse().map(l=>`<li><span class="mono" style="color:var(--soft)">${new Date(l.t).toLocaleString()}</span> · <b>${esc(l.kind)}</b> · ${esc(l.text)}</li>`).join('')||'<li class="note">Nothing yet.</li>'}
 $('copylog').onclick=async()=>{const csv='time,kind,task,text\n'+S.log.map(l=>[new Date(l.t).toISOString(),l.kind,l.task||'',JSON.stringify(l.text)].join(',')).join('\n');try{await navigator.clipboard.writeText(csv);$('lmsg').textContent='Copied.'}catch(e){$('lmsg').textContent='Copy blocked by the browser.'}};
-let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to reset this company';setTimeout(()=>{armed=false;$('reset').textContent='Reset this campaign'},4000);return}S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;S.kick='';save();armed=false;$('reset').textContent='Reset this company';renderAll()};
+let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to reset this project';setTimeout(()=>{armed=false;$('reset').textContent='Reset this campaign'},4000);return}S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;S.kick='';save();armed=false;$('reset').textContent='Reset this project';renderAll()};
 // ---------- experiment ----------
 function renderExp(){$('exp').innerHTML=S.exp.map((r,i)=>`<tr><td>${esc(r.run)}</td><td>${r.calls}</td><td>${r.secs}</td><td>${r.words}</td><td>${r.redos}</td><td><input type="text" value="${esc(r.q||'')}" data-q="${i}" style="width:60px;padding:4px;text-align:right" aria-label="quality"></td></tr>`).join('')||'<tr><td colspan="6" class="note" style="text-align:left">No runs yet.</td></tr>'}
 $('exp').oninput=e=>{const q=e.target.closest('[data-q]');if(q){S.exp[+q.dataset.q].q=q.value.slice(0,3);save()}};
