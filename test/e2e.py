@@ -63,6 +63,12 @@ with sync_playwright() as pw:
     pg.select_option('#tto','Art');pg.fill('#ttext','Second logo idea');pg.click('#assign');pg.wait_for_timeout(50);settle()
     t=S()['tasks'][-1];check(t['status']=='escalate' and t['alt'] and not any(m.get('op') for m in t['chat']),'opinions off: no opinions, disagreement escalated with 2 versions')
     pg.fill('[data-note="6"]','Cedar first');pg.click('[data-pick="B"][data-id="6"]');check(S()['tasks'][-1]['status']=='done','board chose B')
+    # max rounds, side with agent / director
+    pg.evaluate("()=>{window.__empMode='redo';window.__ceoMode='always-change'}")
+    pg.select_option('#tto','Marketing');pg.fill('#ttext','Plan v2');pg.click('#assign');pg.wait_for_timeout(50);settle()
+    t=S()['tasks'][-1];check(t['status']=='escalate' and not t.get('alt') and pg.locator('[data-side="agent"]').count()==1,'max rounds: side buttons shown')
+    pg.click('[data-side="director"][data-id="%d"]'%t['id']);pg.wait_for_timeout(50);settle();t=S()['tasks'][-1];check(t['rounds']==2 and 'sides with the Director' in t['fb'],'side with director reruns with her note')
+    pg.click('[data-side="agent"][data-id="%d"]'%t['id']);t=S()['tasks'][-1];check(t['status']=='done' and 'sided with' in t['note'] and S()['log'][-1]['kind']=='decision','side with agent approves')
     # second start blocked, wants subset on new company
     pg.click('#askceo');pg.wait_for_timeout(100);check('already in progress' in pg.inner_text('#amsg'),'second start blocked')
     pg.goto(URL+'#agency');pg.click('#newclient');s=S();check(len(s['gallery'])==1 and s['kick']=='' and s['coins']==80,'archived; kick cleared')
