@@ -85,7 +85,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
    <div><label class="l" for="akey">Claude API key (stays in this browser only)</label><input type="password" id="akey" autocomplete="off" placeholder="sk-ant-..."></div>
    <div><label class="l" for="amodel">Model</label><select id="amodel"><option value="claude-haiku-5-5">Claude Haiku 5.5 (fast, cheapest)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (better)</option></select></div>
   </div>
-  <div class="row" style="margin-top:12px"><button class="btn" id="savekey">Save key</button><button class="btn ghost" id="clearkey">Remove key</button><span class="note" id="kmsg"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="savekey">Save key</button><button class="btn ghost" id="clearkey">Remove key</button><label class="chk" style="font-weight:400"><input type="checkbox" id="showkey"> Show key</label><span class="note" id="kmsg"></span></div>
  </div>
  <div class="card"><h2>2 · The new company</h2><p class="note">A visitor gives a name and what the company does. The agency works out everything else: customers, costs, prices, look.</p>
   <div class="grid" style="margin-top:12px">
@@ -204,6 +204,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#setup'){location.
 function renderKey(){$('akey').value=api.key;$('amodel').value=api.model;const inClaude=!!sample;$('keycard').style.display=(location.hash==='#setup'||(!inClaude&&!api.key))?'':'none';
   $('keynote').textContent=inClaude?'This page is open inside claude.ai, so the agents ask Claude directly. No key needed.':'Outside claude.ai the agents need a Claude API key (console.anthropic.com). Each AI call costs a little real money; the key is saved only in this browser.';
   notice.style.display=(inClaude||api.key)?'none':'';notice.textContent='The agents cannot think yet. Ask the board to run the setup once (open the app with #setup at the end of the link).'}
+$('showkey').onchange=()=>{$('akey').type=$('showkey').checked?'text':'password'};
 $('savekey').onclick=()=>{api.key=$('akey').value.trim();api.model=$('amodel').value;try{localStorage.setItem(KEY2,JSON.stringify(api))}catch(e){}$('kmsg').textContent=api.key?'Key saved in this browser.':'No key.';renderKey()};
 $('clearkey').onclick=()=>{api.key='';try{localStorage.removeItem(KEY2)}catch(e){}$('akey').value='';$('kmsg').textContent='Key removed.';renderKey()};
 (window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s;renderKey()}).catch(()=>renderKey());
