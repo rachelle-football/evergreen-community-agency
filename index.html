@@ -50,6 +50,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 .stamp{display:inline-block;border:3px solid var(--ok);color:var(--ok);border-radius:8px;padding:2px 10px;font-family:"Space Grotesk";font-weight:700;transform:rotate(-4deg)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .notice{background:#fff3c4;color:#6b4e00;padding:10px 14px;border-radius:10px;margin:0 0 12px}
+.rec{border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:12px;background:var(--panel)}.rec h3{margin:0 0 6px}.ev{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.ev:last-child{border-bottom:0}.ev .ic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:15px}.ic.g{background:#D9F4E9;color:#145C38}.ic.r{background:#FDE5DF;color:#9A2A1D}.ic.y{background:#FFF3C4;color:#6B4E00}.ic.b{background:#E8EEFC;color:#1B2A5A}.ic.n{background:var(--line);color:var(--soft)}
 .banner{margin:12px 0 0;padding:14px 18px;border-radius:14px;font-size:22px;font-weight:800;font-family:"Space Grotesk",Inter,sans-serif;line-height:1.25}
 .b-red{background:#FDE5DF;color:#9A2A1D;border:3px solid #B23A2C}.b-green{background:#D9F4E9;color:#145C38;border:3px solid #1F7A4D}.b-gold{background:#FFF3C4;color:#6B4E00;border:3px solid #D9A521}.b-blue{background:#E8EEFC;color:#1B2A5A;border:3px solid #8FA3D9}
 .chk{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}.chk input{width:22px;height:22px}
@@ -159,9 +160,10 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </section>
 
 <section class="view" id="v-board">
- <div class="card"><h2>Board log</h2><p class="note">Every decision, with the reason. This is the data of the project.</p>
+ <div class="card"><h2>Decision record</h2><p class="note">How every deliverable was decided: who said what, where the team agreed, where it disagreed, and what the board decided. This is the data of the project.</p>
   <div class="stats" style="margin:14px 0" id="bstats"></div>
-  <ol class="log" id="log"></ol>
+  <div id="record"></div>
+  <details style="margin-top:16px"><summary class="note" style="cursor:pointer">Full technical log (every event with its time)</summary><ol class="log" id="log" style="margin-top:10px"></ol></details>
   <div class="row" style="margin-top:12px"><button class="btn" id="copylog">Copy log as CSV</button><button class="btn ghost" id="reset">Reset this company</button><span class="note" id="lmsg"></span></div>
  </div>
 </section>
@@ -361,7 +363,27 @@ function renderGallery(){$('gal').innerHTML=S.gallery.map((g,i)=>{const a=latest
 const openG=e=>{const c=e.target.closest('[data-g]');if(!c)return;viewing=S.gallery[+c.dataset.g];location.hash='#campaign';renderSheet()};$('gal').onclick=openG;$('gal').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openG(e)}};
 // ---------- board log ----------
 function renderLog(){const c=k=>S.log.filter(l=>l.kind===k).length;
-  $('bstats').innerHTML=[['Approved by board',c('approve')],['Sent back',c('redo')],['Opinions',c('opinion')],['Team agreed',c('team-approve')],['Disagreements',c('escalate')],['Board decisions A/B',c('decision')],['AI calls',COINS-S.coins]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  const agreed=c('team-approve'),dis=c('escalate'),decs=S.log.filter(l=>l.kind==='decision'||l.kind==='approve'||l.kind==='redo').length,ops=c('opinion');
+  $('bstats').innerHTML=[['Agreements',agreed,'the team approved without the board'],['Disagreements',dis,'came to the board'],['Board decisions',decs,'made by '+(S.chair||'the board')],['Opinions',ops,'given in team meetings'],['AI calls',COINS-S.coins,'coins used']].map(([k,v,d])=>`<div class="stat"><b>${v}</b><span>${k}</span><span style="display:block">${d}</span></div>`).join('');
+  const ev=(cls,sym,who,text)=>`<div class="ev"><div class="ic ${cls}">${sym}</div><div>${who?`<b style="color:${rc(who)}">${esc(nm(who))}</b> · `:''}${text}</div></div>`;
+  $('record').innerHTML=S.tasks.map(t=>{const rows=[];
+    rows.push(ev('n','1',t.role,`delivered the ${esc(WHAT[t.role]||t.role).toLowerCase()}${t.calls?` (${t.calls} AI calls)`:''}.`));
+    for(const m of (t.chat||[])){
+      if(m.op)rows.push(ev('b','💬',m.who,`opinion: ${esc(m.text)}`));
+      else if(m.who==='Director'&&/^OK/.test(m.text))rows.push(ev('g','✔','Director',`approved it${m.round?' (round '+m.round+')':''}.`));
+      else if(m.who==='Director')rows.push(ev('y','!','Director',`asked for a change${m.round?' (round '+m.round+')':''}: ${esc(m.text.replace(/^Change:\s*/,''))}`));
+      else if(m.dis)rows.push(ev('r','✖',m.who,`disagreed: ${esc(m.text.replace(/^Disagrees:\s*/,''))}`));
+      else if(m.who==='system')rows.push(ev('n','·',null,esc(m.text)));
+      else rows.push(ev('n','↻',m.who,`redid the work as the Director asked${m.round?' (round '+m.round+')':''}.`));}
+    for(const l of S.log.filter(l=>l.task===t.id)){
+      if(l.kind==='escalate')rows.push(ev('r','!',null,`<b>Disagreement.</b> ${esc(l.text.replace(/^#\d+ comes to the board:\s*/,''))} → it came to the board.`));
+      if(l.kind==='versions')rows.push(ev('r','AB',t.role,`prepared two versions for the board: A (the Director's way) and B (own way).`));
+      if(l.kind==='decision')rows.push(ev('y','★',null,`<b>${esc(S.chair||'The board')} decided:</b> ${esc(l.text.replace(/^Board /,'').replace(/ (on|for) #\d+/,''))}`));
+      if(l.kind==='approve')rows.push(ev('y','★',null,`<b>${esc(S.chair||'The board')} approved</b>${esc(l.text.replace(/^Board approved #\d+/,''))}`));
+      if(l.kind==='redo')rows.push(ev('y','↩',null,`<b>${esc(S.chair||'The board')} sent it back:</b> ${esc(l.text.replace(/^Board sent back #\d+:\s*/,''))}`));
+      if(l.kind==='team-approve')rows.push(ev('g','✔',null,`<b>Agreement.</b> Approved by the team; the board was not needed.`));}
+    const st=t.status==='done'?(t.by==='team'?'<span class="tag ok">Agreed by the team</span>':'<span class="tag gold">Decided by the board</span>'):(t.status==='escalate'?'<span class="tag bad">Waiting for the board</span>':'<span class="tag gold">In progress</span>');
+    return `<div class="rec" style="border-left:6px solid ${rc(t.role)}"><h3>${esc(WHAT[t.role]||t.role)} <span style="color:${rc(t.role)}">· ${esc(nm(t.role))}</span> ${st}</h3>${rows.join('')}</div>`}).join('')||'<p class="note">Nothing yet. Start a company in Work.</p>';
   $('log').innerHTML=S.log.slice().reverse().map(l=>`<li><span class="mono" style="color:var(--soft)">${new Date(l.t).toLocaleString()}</span> · <b>${esc(l.kind)}</b> · ${esc(l.text)}</li>`).join('')||'<li class="note">Nothing yet.</li>'}
 $('copylog').onclick=async()=>{const csv='time,kind,task,text\n'+S.log.map(l=>[new Date(l.t).toISOString(),l.kind,l.task||'',JSON.stringify(l.text)].join(',')).join('\n');try{await navigator.clipboard.writeText(csv);$('lmsg').textContent='Copied.'}catch(e){$('lmsg').textContent='Copy blocked by the browser.'}};
 let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to reset this company';setTimeout(()=>{armed=false;$('reset').textContent='Reset this campaign'},4000);return}S.tasks=[];S.log=[];S.coins=COINS;S.t0=0;S.kick='';save();armed=false;$('reset').textContent='Reset this company';renderAll()};

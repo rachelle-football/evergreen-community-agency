@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     roles=[t['role'] for t in S()['tasks']];check(roles==['Art','Copy','Marketing'],'subset wants: %s'%roles)
     pg.goto(URL+'#gallery');check(pg.locator('#gal .c').count()==1 and 'T-shirts' in pg.inner_text('#gal'),'gallery shows archived company')
     pg.click('#gal .c');pg.wait_for_timeout(100);check('Cedar Kids' in pg.inner_text('#sheet'),'archived kit opens');pg.click('#backcur');check('Bake Club' in pg.inner_text('#sheet'),'back to current')
-    pg.goto(URL+'#board');bs=pg.inner_text('#bstats');check('Opinions' in bs,'board stats opinions')
+    pg.goto(URL+'#board');bs=pg.inner_text('#bstats');check('Opinions' in bs and pg.locator('#record .rec').count()>=3,'decision record rendered')
     pg.goto(URL+'#experiment');pg.click('#runA');pg.wait_for_function("()=>JSON.parse(localStorage.getItem('eca-v2')).exp.length==1",timeout=5000);pg.click('#runB');pg.wait_for_function("()=>JSON.parse(localStorage.getItem('eca-v2')).exp.length==2",timeout=8000);pg.click('#recC');check(len(S()['exp'])==3,'A/B/C recorded')
     pg.reload();check(pg.input_value('#opin')=='off','opin setting persists')
     print('page errors:',errs);check(not errs,'no page errors')
