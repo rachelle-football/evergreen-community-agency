@@ -80,7 +80,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
   </div>
   <div class="stats" style="margin-top:14px" id="astats"></div>
  </div>
- <div class="card" id="keycard"><h3>How the agents think</h3><p class="note" id="keynote"></p>
+ <div class="card" id="keycard" style="display:none"><h3>Setup (for the teacher or the board only)</h3><p class="note" id="keynote"></p>
   <div class="grid" style="margin-top:10px">
    <div><label class="l" for="akey">Claude API key (stays in this browser only)</label><input type="password" id="akey" autocomplete="off" placeholder="sk-ant-..."></div>
    <div><label class="l" for="amodel">Model</label><select id="amodel"><option value="claude-haiku-5-5">Claude Haiku 5.5 (fast, cheapest)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (better)</option></select></div>
@@ -200,9 +200,10 @@ let S=blank();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let sample=null,KEY2='eca-key',api={key:'',model:'claude-haiku-5-5'};try{api={...api,...JSON.parse(localStorage.getItem(KEY2)||'{}')}}catch(e){}
 const notice=document.createElement('p');notice.className='notice';$('v-tasks').prepend(notice);
-function renderKey(){$('akey').value=api.key;$('amodel').value=api.model;const inClaude=!!sample;
+window.addEventListener('hashchange',()=>{if(location.hash==='#setup'){location.hash='#agency';setTimeout(()=>{$('keycard').style.display='';$('keycard').scrollIntoView()},50)}});
+function renderKey(){$('akey').value=api.key;$('amodel').value=api.model;const inClaude=!!sample;$('keycard').style.display=(location.hash==='#setup'||(!inClaude&&!api.key))?'':'none';
   $('keynote').textContent=inClaude?'This page is open inside claude.ai, so the agents ask Claude directly. No key needed.':'Outside claude.ai the agents need a Claude API key (console.anthropic.com). Each AI call costs a little real money; the key is saved only in this browser.';
-  notice.style.display=(inClaude||api.key)?'none':'';notice.textContent='The agents cannot think yet: open this app from claude.ai, or save a Claude API key in the New company tab.'}
+  notice.style.display=(inClaude||api.key)?'none':'';notice.textContent='The agents cannot think yet. Ask the board to run the setup once (open the app with #setup at the end of the link).'}
 $('savekey').onclick=()=>{api.key=$('akey').value.trim();api.model=$('amodel').value;try{localStorage.setItem(KEY2,JSON.stringify(api))}catch(e){}$('kmsg').textContent=api.key?'Key saved in this browser.':'No key.';renderKey()};
 $('clearkey').onclick=()=>{api.key='';try{localStorage.removeItem(KEY2)}catch(e){}$('akey').value='';$('kmsg').textContent='Key removed.';renderKey()};
 (window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s;renderKey()}).catch(()=>renderKey());
@@ -213,7 +214,7 @@ const nm=r=>S.team[r]?.name||ROLES[r]?.title||r;
 const briefText=()=>{const c=S.client;return `New company: ${c.name||'(no name yet)'}. What it does: ${c.what||'(not given)'}.${c.aud?' Customers: '+c.aud+'.':' Customers: not given; the agency decides who they are (a school community in Lebanon is the default) and says so.'}${c.bud?' Money to start: $'+c.bud+'.':' Money to start: not given; the Strategist estimates what is needed.'}${c.brief?'\nMust appear: '+c.brief:''}${c.prio?'\nBoard priorities: '+c.prio:'\nBoard priorities: none given; keep it simple, honest and affordable for a school community.'}\nThe company needs: ${Object.keys(DELIV).filter(k=>c.want?.[k]).map(k=>DELIV[k].title).join(', ')||'(nothing chosen)'}.`};
 function addLog(kind,text,task){S.log.push({t:Date.now(),kind,text,task});save()}
 async function askAI(role,task,feedback){
-  if(!sample&&!api.key)throw new Error('The agents cannot think yet: open this app from claude.ai, or save a Claude API key in the New company tab.');
+  if(!sample&&!api.key)throw new Error('The agents cannot think yet. Ask the board to run the setup once.');
   if(S.coins<=0)throw new Error('No coins left for this campaign. The board must add budget (Reset this campaign).');
   const e=S.team[role];const sys=`Agency: ${S.agency}. ${briefText()}${S.kick?'\nDirector\'s kickoff: '+S.kick.slice(0,800):''}\nYou are ${e?e.name:ROLES[role].title}, ${ROLES[role].title} of this agency. Job description: ${e?e.job:ROLES[role].job}\nRules: answer in under 350 words unless the job needs a full HTML or SVG. Be specific to this company. Do not invent facts; mark estimates as estimates.`;
   const msg=feedback&&feedback.raw?`${sys}\n\n${feedback.raw}`:feedback?`${sys}\n\nTask: ${task}\n\nThe board sent your previous work back with this note: "${feedback}". Redo the task taking the note into account.`:`${sys}\n\nTask: ${task}`;
@@ -365,7 +366,7 @@ $('recC').onclick=()=>{const done=S.tasks.filter(t=>t.status==='done');if(!done.
   S.exp.push({run:'C · team + human board',calls:done.reduce((a,t)=>a+(t.calls||1),0)+S.log.filter(l=>l.kind==='kickoff').length,secs:done.reduce((a,t)=>a+(t.secs||0),0),words:done.reduce((a,t)=>a+words(t.out),0),redos:S.log.filter(l=>l.kind==='redo'||l.kind==='dir-change').length});save();renderExp()};
 // ---------- routing ----------
 function renderAll(){renderKey();renderAgency();renderTeam();renderTasks();renderSheet();renderGallery();renderLog();renderExp()}
-function route(){const h=location.hash.slice(1),v=['agency','team','tasks','campaign','gallery','board','experiment'].includes(h)?h:'agency';if(v!=='campaign')viewing=null;
+function route(){const h=location.hash.slice(1);if(h==='setup'){setTimeout(()=>{$('keycard').style.display='';$('keycard').scrollIntoView()},50)}const v=['agency','team','tasks','campaign','gallery','board','experiment'].includes(h)?h:'agency';if(v!=='campaign')viewing=null;
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderAll()}
 window.addEventListener('hashchange',route);route();
